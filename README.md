@@ -1,7 +1,8 @@
 # ACARS Receiver
 
-Receive traditional VHF ACARS with an RTL-SDR on the Mac Studio M1 Max and
-preserve decoded JSON for a future UI. The Raspberry Pi ADS-B feed uses its
+Receive traditional VHF ACARS with an RTL-SDR on the Mac Studio M1 Max,
+read messages in an ASCII console table, and preserve original decoded JSON.
+The Raspberry Pi ADS-B feed uses its
 own receiver.
 
 The Groovy Gradle build follows the `pidex` project's task structure: native
@@ -77,6 +78,89 @@ and fails if the decoder fails. A quiet capture with no messages is allowed.
 It saves `outputs/acars-macos-arm64/data/v4-test.jsonl`. Continuous logs are
 `outputs/acars-macos-arm64/data/acars_YYYYMMDD.jsonl`; timestamps and rotation use UTC.
 
+## Readable message display
+
+`receive` displays an ASCII table with Eastern reception times, aircraft,
+flight, label, block ID, message sequence number and interpreted text. Wide
+terminals also show mode, ICAO type, model, catalog airline and label meaning
+in separate columns. The compact layout wraps messages for ordinary terminals;
+use `-PmessageWidth=220` for all columns. No GUI or web server is involved.
+
+Read saved messages without opening the SDR:
+
+```bash
+./gradlew -q decodeMessages
+./gradlew -q decodeMessages -PmessageWidth=220
+./gradlew -q decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/acars_20261012.jsonl
+./gradlew -q decodeMessages -PmessageInput=outputs/acars-macos-arm64/data -PmessageDetails=true
+```
+
+The default input is the fixed 478-frame reference snapshot. A directory reads
+its `*.jsonl` files in filename order, keeping each file's original line order.
+Rows are received blocks: retransmissions, empty responses and fragments stay
+separate. `end: true` appears as `[more blocks follow]`; a final block alone
+does not establish a complete report. Invalid input lines report their file
+and line number, and make the command fail after valid frames are displayed.
+Saved input is always labeled as saved, rather than new reception.
+
+The first profiles interpret the verified decimal-degree `FST01` position,
+route, flight level and explicit Celsius temperature token; FMC `POS` degree/
+minute coordinates, waypoints and times; tagged FMC `PRG` destination/runway;
+Media Advisory link events; and short OOOI event forms. Other payloads stay
+readable as sent. Unknown numeric fields retain unknown units. FMC application
+checksums and binary ADS-C/CPDLC payloads are not decoded in this display.
+`1L` stays airline-specific, `_d` is demand/response, and legacy flight
+identifiers such as `NW0182` are not automatically assigned an airline.
+
+Widebody `#DFB` weather-track rows use a strict, 70-character `TRP` profile:
+decimal-degree position, pressure altitude in feet, true airspeed (TAS) in knots
+and static air temperature (SAT) in Celsius. Headerless continuation blocks
+require a plausible message part and at least two matching complete rows.
+An aligned leading fragment can expose TAS/SAT while its missing position and
+altitude stay absent. Each sample has its own readable line; `[B/final]` means
+part B is the final received block, not that earlier parts were received.
+Raw fragments, other numeric/state fields and `OFF` remain uninterpreted in
+the detailed view. No samples are joined across frames, and report/header time
+is not assigned to individual samples. Payload CRLF/LF are shown as line breaks;
+other control characters remain escaped.
+
+The supported weather fields and units follow the pinned Airframes
+[TRP decoder](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/plugins/Label_H1_TRP.ts),
+[widebody tests](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/plugins/Label_H1_TRP.test.ts)
+and [observation field definitions](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/types/weather_observation.ts).
+Fixed reference lines 277-278 demonstrate this layout with an opening `TRP`
+header and the split between parts A and B. Headerless/suffix alignment is a
+local extension of that verified layout; the original frames remain separate.
+
+Recognized CF warning/fault reports show the alert text, its reported time
+separately from reception, reference and flight-phase fields using the
+[BEA field diagrams (p. 51)](https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601e1.en/pdf/f-cp090601e1.en.pdf#page=52).
+Affirmative warnings, faults and contextual diagnostic errors appear in ANSI
+red. Generic CF reports, explicit clear/no-fault messages, link status and
+accepted-frame parity corrections do not. Color defaults to `auto`: the wrapper
+preserves the original terminal status, and redirected files/pipes stay clean.
+Use `-PmessageColor=always` to force red, or `-PmessageColor=never` to disable it
+(`--color` for direct Python use). Auto also honors `NO_COLOR`, `TERM=dumb` and
+Gradle's `--console=plain`. Only formatter-generated escapes are emitted;
+payload controls stay escaped, and colors do not change wrapping or raw logs.
+
+[config/message-aircraft.json](config/message-aircraft.json) supplies a small
+offline starter catalog with registration, ICAO type, model, airline, source
+URL and source-check date. Airline means the catalog's registration association;
+its date may differ from reception. Unknown registrations display `-`. Nothing
+is looked up online during reception or replay. Use `-PmessageCatalog=/path/to/catalog.json`
+to supply a replacement with the same `aircraft` object and required fields.
+`-PmessageDetails=true` adds interpreted fields, catalog attribution and original
+frame content as JSON. Display controls are escaped so a payload cannot send
+terminal commands. Live and saved display share these options.
+
+The native decoder still appends its original JSON directly to the same daily
+files. The Python formatter changes only stdout and stops/reaps only the
+launcher/decoder it owns. The portable bundle's direct `start-acars.command`
+keeps its existing full-text display and Java/Python-independent behavior.
+Bounded `capture` keeps its existing lifecycle and full-text console; read its
+saved JSON with `decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/<captureName>.jsonl`.
+
 ## Tasks
 
 | Task | Purpose |
@@ -93,6 +177,7 @@ It saves `outputs/acars-macos-arm64/data/v4-test.jsonl`. Continuous logs are
 | `test` | Test capture lifecycle and device selection using fake executables. |
 | `verifyWrapper` | Check the wrapper JAR against the official Gradle 9.8.1 checksum. |
 | `checkSdr`, `receive`, `capture` | Explicit hardware operations; never dependencies of `build` or `test`. |
+| `decodeMessages` | Interpret saved JSONL in an ASCII table; no hardware dependencies. |
 | `clean` | Remove Gradle-owned native sources, caches and staging under `build/`. |
 
 `clean` preserves the installed standalone bundle and all reception data in
@@ -117,6 +202,8 @@ changes to the Mac's global Xcode selection.
   JSON fields, examples from the October 12 log, and proposed UI considerations.
 - [ACARS UI visual references](docs/acars-ui-reference.md): locally saved cockpit
   photographs and ideas for message views, status, and flight summaries.
+- [ACARS report-format OSINT research](docs/acars-report-formats-osint.md): public
+  report structures, source revisions, and alignment of the N16732 numeric fragments.
 
 V4 live reception was verified on October 12, 2026: four messages from N584QS
 on 131.725 MHz, all with zero reported parity errors, including airport-status

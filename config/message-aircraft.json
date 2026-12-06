@@ -1,0 +1,16 @@
+{
+  "description": "Small offline starter catalog. These are sourced registration associations, not values decoded from ACARS or inferred from flight prefixes. as_of is the source check date, not a guarantee of the operator at the reception date.",
+  "aircraft": {
+    "G-VIID": {"type": "B772", "model": "Boeing 777-236(ER)", "airline": "British Airways", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/g-viid"},
+    "G-VIIL": {"type": "B772", "model": "Boeing 777-236(ER)", "airline": "British Airways", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/g-viil"},
+    "G-VIIB": {"type": "B772", "model": "Boeing 777-236(ER)", "airline": "British Airways", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/g-viib"},
+    "G-STBH": {"type": "B77W", "model": "Boeing 777-336(ER)", "airline": "British Airways", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/g-stbh"},
+    "OE-LPB": {"type": "B772", "model": "Boeing 777-200ER", "airline": "Austrian Airlines", "as_of": "2026-12-05", "source": "https://www.austrian.com/at/en/boeing-777-200er.html"},
+    "OE-LPD": {"type": "B772", "model": "Boeing 777-200ER", "airline": "Austrian Airlines", "as_of": "2026-12-05", "source": "https://www.austrian.com/at/en/boeing-777-200er.html"},
+    "OE-LAY": {"type": "B763", "model": "Boeing 767-300ER", "airline": "Austrian Airlines", "as_of": "2026-12-05", "source": "https://www.austrian.com/us/en/boeing-767-300er"},
+    "N659AE": {"type": "E145", "model": "Embraer ERJ-145LR", "airline": "Piedmont Airlines", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/n659ae"},
+    "N817NW": {"type": "A333", "model": "Airbus A330-323", "airline": "Delta Air Lines", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/n817nw"},
+    "N16709": {"type": "B737", "model": "Boeing 737-724", "airline": "United Airlines", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/n16709"},
+    "N924AN": {"type": "B738", "model": "Boeing 737-823", "airline": "American Airlines", "as_of": "2026-12-05", "source": "https://www.flightradar24.com/data/aircraft/n924an"}
+  }
+}

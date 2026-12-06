@@ -64,6 +64,12 @@
 #
 ##############################################################################
 
+# Project formatter: preserve the caller's terminal status across Gradle's
+# daemon/Exec pipes. Payloads never control these values or ANSI styling.
+if [ -t 1 ]; then ACARS_STDOUT_TTY=1; else ACARS_STDOUT_TTY=0; fi
+if [ -t 2 ]; then ACARS_STDERR_TTY=1; else ACARS_STDERR_TTY=0; fi
+export ACARS_STDOUT_TTY ACARS_STDERR_TTY
+
 # Attempt to set APP_HOME
 
 # Resolve links: $0 may be a link

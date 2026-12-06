@@ -7,6 +7,8 @@ The UI ideas below are proposals, not implemented features.
 
 See [ACARS UI visual references](acars-ui-reference.md) for locally saved
 cockpit photographs and related presentation ideas.
+See [report-format OSINT research](acars-report-formats-osint.md) for known
+payload structures, source qualifications, and the N16732 fixed-width analysis.
 
 ## Evidence and scope
 

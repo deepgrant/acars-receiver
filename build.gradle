@@ -332,6 +332,35 @@ def frequencies = providers.gradleProperty('frequencies').orElse(
   }
   values as List
 }
+def messageCatalog = providers.gradleProperty('messageCatalog').orElse('config/message-aircraft.json')
+def messageWidth = providers.gradleProperty('messageWidth')
+def messageDetails = providers.gradleProperty('messageDetails').map { it.toBoolean() }.orElse(false)
+def messageColor = providers.gradleProperty('messageColor').orElse('auto')
+def messageArguments = {
+  def color = messageColor.get()
+  if (!(color in ['auto', 'always', 'never'])) {
+    throw new GradleException('messageColor must be auto, always or never')
+  }
+  if (color == 'auto' && gradle.startParameter.consoleOutput == org.gradle.api.logging.configuration.ConsoleOutput.Plain) {
+    color = 'never'
+  }
+  def arguments = [pythonCommand.get(), '-u', file('Scripts/show-messages.py').absolutePath,
+    '--catalog', file(messageCatalog.get()).absolutePath, '--color', color]
+  if (messageWidth.isPresent()) arguments.addAll(['--width', messageWidth.get()])
+  if (messageDetails.get()) arguments.add('--details')
+  arguments
+}
+tasks.register('decodeMessages', Exec) {
+  group = 'application'
+  description = 'Display saved ACARS JSONL as an ASCII table without opening the SDR.'
+  workingDir layout.projectDirectory
+  doFirst {
+    environment nativeEnvironment.get()
+    def arguments = messageArguments()
+    arguments.add(file(providers.gradleProperty('messageInput').orElse('docs/acars_20261012.reference.jsonl').get()).absolutePath)
+    commandLine arguments
+  }
+}
 tasks.register('checkSdr', Exec) {
   group = 'application'
   description = 'Enumerate attached SDRs without opening or retuning them.'
@@ -340,15 +369,16 @@ tasks.register('checkSdr', Exec) {
 }
 tasks.register('receive', Exec) {
   group = 'application'
-  description = 'Receive ACARS continuously and write daily JSON logs; stop with Control-C.'
+  description = 'Receive ACARS continuously with an ASCII table and original daily JSON logs; stop with Control-C.'
   dependsOn installReceiver
   standardInput = System.in
   doFirst {
+    environment nativeEnvironment.get()
     environment 'ACARS_GAIN', gain.get()
     environment 'ACARS_PPM', ppm.get()
     environment 'ACARS_STATION', station.get()
     if (device.isPresent()) environment 'SDR_DEVICE', device.get()
-    commandLine([installedBundle.file('start-acars.command').asFile.absolutePath] + frequencies.get())
+    commandLine(messageArguments() + ['--command', installedBundle.file('start-acars.command').asFile.absolutePath] + frequencies.get())
   }
 }
 tasks.register('run') {
@@ -377,7 +407,7 @@ tasks.register('capture', Exec) {
 }
 tasks.register('test', Exec) {
   group = 'verification'
-  description = 'Test capture shutdown, decoder failures and receiver selection using simulated devices.'
+  description = 'Test message interpretation/display and capture lifecycle using saved frames and simulated devices.'
   workingDir layout.projectDirectory
   doFirst {
     environment nativeEnvironment.get()
