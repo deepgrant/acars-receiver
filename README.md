@@ -193,15 +193,84 @@ Use `-PmessageColor=always` to force red, or `-PmessageColor=never` to disable i
 Gradle's `--console=plain`. Only formatter-generated escapes are emitted;
 payload controls stay escaped, and colors do not change wrapping or raw logs.
 
-[config/message-aircraft.json](config/message-aircraft.json) supplies a small
-offline starter catalog with registration, ICAO type, model, airline, source
-URL and source-check date. Airline means the catalog's registration association;
-its date may differ from reception. Unknown registrations display `-`. Nothing
+[config/message-aircraft.json](config/message-aircraft.json) supplies the
+offline registration catalog with sourced ICAO types, models and, where known,
+airlines. Entries may contain only some of those fields. Airline means a dated
+catalog association; its date may differ from reception. Unknown values display `-`. Nothing
 is looked up online during reception or replay. Use `-PmessageCatalog=/path/to/catalog.json`
-to supply a replacement with the same `aircraft` object and required fields.
+to supply a replacement with an `aircraft` object, at least one of `type`, `model`
+or `airline` per entry, and nonempty `source` and `as_of` fields. Registration
+matching ignores case, prefers an exact registration, and accepts omitted hyphens
+only when unambiguous. Differently positioned hyphens are not equivalent.
 `-PmessageDetails=true` adds interpreted fields, catalog attribution and original
 frame content as JSON. Display controls are escaped so a payload cannot send
 terminal commands. Live and saved display share these options.
+
+Update the source-controlled catalog explicitly when wanted:
+
+```sh
+./gradlew buildAircraftCache
+./gradlew buildAircraftCache -PaircraftBtsPeriod=2026-09
+```
+
+`buildAircraftCache` reads only `acars_YYYYMMDD.jsonl` files in
+`outputs/acars-macos-arm64/data` by default. It fetches the
+[Mictronics aircraft database](https://github.com/Mictronics/aircraft-database)
+archive and adds type/model associations for registrations actually heard.
+It does not use the database's operator-name list as proof of the aircraft's
+airline. Selecting `aircraftBtsPeriod=YYYY-MM` also fetches that month's
+[BTS marketing-carrier on-time dataset](https://transtats.bts.gov/)
+and the BTS Airline ID lookup. Only `DOT_ID_Operating_Airline` on noncancelled
+flights supports operator enrichment. The operator must be unambiguous across
+the supplied monthly observations; its most recent observation date is retained.
+That dated association is separate from the ACARS flight number, marketing
+carrier and registration owner, and does not establish the operator today.
+Without BTS, type/model-only entries are useful and valid.
+
+Existing entries, model detail, airline, dates, source attribution and extra
+keys are retained. The task fills missing fields and reports disagreements to
+`build/aircraft-cache/review.json`; it never replaces or deletes entries based
+on age, absence, a general family description or an apparent change of type.
+A type conflict or changed previously attributed ICAO24 leaves the entire
+entry untouched for review, including any missing operator or model fields.
+Retirement or registration reassignment needs explicit trustworthy evidence
+and a reviewed catalog edit. An operator name discrepancy can reflect spelling
+or corporate naming and is not evidence of reassignment.
+
+Sources are recorded once by version/period and SHA-256 in the catalog's
+`sources` object, with entry attribution identifying the source registration,
+ICAO24, match method and confidence basis. Mictronics additions are derived
+from its ODC-By-1.0 database and retain attribution and the
+[license text](config/aircraft-cache-ODC-By-1.0.txt). The confidence values describe
+how a source was matched, not independently verified current status. BTS
+observations retain their operating carrier ID and observation date separately.
+
+For a reproducible offline run, supply downloaded source files and a fixed
+check date; the archives and downloads stay outside Git:
+
+```sh
+./gradlew --offline buildAircraftCache \
+  -PaircraftSource=/path/to/indexedDB.zip \
+  -PaircraftSourceSha256=ARCHIVE_SHA256 \
+  -PaircraftBtsPeriod=2026-09 \
+  -PaircraftBtsSource=/path/to/bts-2026-09.zip \
+  -PaircraftBtsCarriers=/path/to/carrier-lookup.csv \
+  -PaircraftCheckDate=2026-12-06
+```
+
+Omit the three BTS properties for an airframe-only run. `-PaircraftInput` selects
+another saved JSONL file or a directory of daily logs; `-PmessageCatalog` selects
+an alternate catalog and `-PaircraftCacheReport` selects the review report.
+Direct Python use also accepts repeated `--input` paths. `--offline` can use
+previously downloaded files under `build/aircraft-cache`; it never fetches
+missing files. The command validates inputs before atomic catalog publication,
+rejects unknown source schemas and malformed JSON, and checks concurrent catalog
+edits while holding a short publication lock. Unusable received registration
+strings are reported and skipped without repairing them or altering raw frames.
+A still-incomplete final JSON line aborts safely; rerun after the receiver finishes
+that line. Replaying the same sources preserves existing check dates and leaves
+unchanged catalog bytes and modification time alone. This task neither opens
+the SDR nor depends on native build or hardware tasks.
 
 The native decoder still appends its original JSON directly to the same daily
 files. The Python formatter changes only stdout and stops/reaps only the
@@ -227,6 +296,7 @@ saved JSON with `decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/<c
 | `verifyWrapper` | Check the wrapper JAR against the official Gradle 9.8.1 checksum. |
 | `checkSdr`, `receive`, `capture` | Explicit hardware operations; never dependencies of `build` or `test`. |
 | `decodeMessages` | Interpret saved JSONL in an ASCII table; no hardware dependencies. |
+| `buildAircraftCache` | Explicitly add sourced aircraft metadata from daily logs; preserve entries and write a review report. |
 | `clean` | Remove Gradle-owned native sources, caches and staging under `build/`. |
 
 `clean` preserves the installed standalone bundle and all reception data in

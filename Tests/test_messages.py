@@ -488,7 +488,7 @@ class DisplayCommandTests(unittest.TestCase):
         path.write_text(json.dumps({'aircraft': {'TEST': {'type': 'B772'}}}))
         result = self.display('--catalog', path)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('nonempty model', result.stderr)
+        self.assertIn('nonempty source', result.stderr)
         path.write_text(json.dumps({'aircraft': {'TEST': {
             'type': 'TEST', 'model': 'Test model', 'airline': 'Test operator',
             'as_of': '2026-12-05', 'source': 'test fixture'}}}))

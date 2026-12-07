@@ -304,25 +304,64 @@ def ascii_text(value):
     return ''.join(result)
 
 
+def compact_registration(tail):
+    """Only hyphens and letter case vary; do not guess other registration edits."""
+    return tail.upper().replace('-', '')
+
+
+def compatible_registration(left, right):
+    """An omitted hyphen is an alias; moving a hyphen is a different spelling."""
+    return (left.upper() == right.upper() or
+            (compact_registration(left) == compact_registration(right)
+             and ('-' not in left or '-' not in right)))
+
+
+def catalog_registration(catalog, tail):
+    """Prefer an exact key, allowing a hyphen variant only when unambiguous."""
+    exact = tail.upper()
+    if exact in catalog:
+        return exact
+    if isinstance(catalog, AircraftCatalog):
+        candidate = catalog.aliases.get(compact_registration(exact))
+        return candidate if candidate and compatible_registration(candidate, exact) else None
+    aliases = [key for key in catalog if compatible_registration(key, exact)]
+    return aliases[0] if len(aliases) == 1 else None
+
+
+class AircraftCatalog(dict):
+    """Index unique hyphen aliases once, keeping per-frame lookups constant time."""
+    def __init__(self, entries):
+        super().__init__(entries)
+        self.aliases = {}
+        for tail in self:
+            compact = compact_registration(tail)
+            self.aliases[compact] = tail if compact not in self.aliases else None
+
+
 def load_catalog(path=DEFAULT_CATALOG):
-    """Exact registration associations, with attribution; never flight prefixes."""
+    """Dated, attributed partial registration associations; never flight prefixes."""
     data = json.loads(Path(path).read_text(encoding='utf-8'))
-    aircraft = data.get('aircraft')
+    aircraft = data.get('aircraft') if isinstance(data, dict) else None
     if not isinstance(aircraft, dict):
         raise ValueError('Aircraft catalog must contain an aircraft object')
     result = {}
     for tail, entry in aircraft.items():
         if not isinstance(tail, str) or not isinstance(entry, dict):
             raise ValueError('Aircraft catalog entries must be named objects')
-        for field in ('type', 'model', 'airline', 'source', 'as_of'):
+        for field in ('source', 'as_of'):
             if not isinstance(entry.get(field), str) or not entry[field].strip():
                 raise ValueError('Catalog entry %s needs a nonempty %s' % (tail, field))
+        if not any(entry.get(field) for field in ('type', 'model', 'airline')):
+            raise ValueError('Catalog entry %s needs a type, model or airline' % tail)
+        for field in ('type', 'model', 'airline'):
+            if field in entry and (not isinstance(entry[field], str) or not entry[field].strip()):
+                raise ValueError('Catalog entry %s needs a nonempty %s when present' % (tail, field))
         datetime.strptime(entry['as_of'], '%Y-%m-%d')
         normalized = tail.upper()
         if normalized in result:
             raise ValueError('Duplicate aircraft catalog registration: ' + tail)
         result[normalized] = dict(entry)
-    return result
+    return AircraftCatalog(result)
 
 
 def reception_time(timestamp):
@@ -492,7 +531,8 @@ def decode_frame(frame, catalog=None):
             raise ValueError('Expected string field: ' + field)
     decoded = interpret(frame)
     instant = reception_time(frame.get('timestamp'))
-    metadata = (catalog or {}).get(frame.get('tail', '').upper(), {})
+    catalog = catalog or {}
+    metadata = catalog.get(catalog_registration(catalog, frame.get('tail', '')), {})
     decoded.update(raw=frame, reception=instant, metadata=metadata)
     return decoded
 
@@ -588,6 +628,10 @@ class TextTable:
                 self.line('  Note: ' + note)
             if metadata:
                 self.line('  Catalog as of %s: %s' % (metadata['as_of'], metadata['source']))
+                attributions = metadata.get('attribution', {})
+                for field, attribution in (attributions.items() if isinstance(attributions, dict) else []):
+                    self.line('  Catalog %s attribution: %s' % (
+                        field, json.dumps(attribution, ensure_ascii=True, sort_keys=True)))
             self.line('  Raw: ' + json.dumps(frame, ensure_ascii=True, separators=(',', ':')))
         self.count += 1
 

@@ -350,6 +350,30 @@ def messageArguments = {
   if (messageDetails.get()) arguments.add('--details')
   arguments
 }
+tasks.register('buildAircraftCache', Exec) {
+  group = 'application'
+  description = 'Add sourced aircraft metadata from daily saved logs; retain existing values and report disagreements.'
+  workingDir layout.projectDirectory
+  // Deliberately on demand: no native build, receiver, or scheduled dependencies.
+  doFirst {
+    def arguments = [pythonCommand.get(), file('Scripts/build-aircraft-cache.py').absolutePath,
+      '--catalog', file(messageCatalog.get()).absolutePath,
+      '--cache-dir', layout.buildDirectory.dir('aircraft-cache').get().asFile.absolutePath,
+      '--report', file(providers.gradleProperty('aircraftCacheReport').orElse('build/aircraft-cache/review.json').get()).absolutePath]
+    ['aircraftInput': '--input', 'aircraftSource': '--source',
+      'aircraftBtsSource': '--bts-source', 'aircraftBtsCarriers': '--bts-carriers'].each { property, option ->
+      def value = providers.gradleProperty(property)
+      if (value.isPresent()) arguments.addAll([option, file(value.get()).absolutePath])
+    }
+    ['aircraftSourceSha256': '--source-sha256', 'aircraftCheckDate': '--checked-on',
+      'aircraftBtsPeriod': '--bts-period'].each { property, option ->
+      def value = providers.gradleProperty(property)
+      if (value.isPresent()) arguments.addAll([option, value.get()])
+    }
+    if (gradle.startParameter.offline) arguments.add('--offline')
+    commandLine arguments
+  }
+}
 tasks.register('decodeMessages', Exec) {
   group = 'application'
   description = 'Display saved ACARS JSONL as an ASCII table without opening the SDR.'
