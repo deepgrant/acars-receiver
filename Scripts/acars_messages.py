@@ -1,7 +1,7 @@
 """Conservative interpretation and ASCII display of acarsdec JSON frames.
 
-Profiles are documented in docs/acars-report-formats-osint.md. These are
-per-frame views: no deduplication, reassembly, or changes to received records.
+Profiles are documented in docs/acars-report-formats-osint.md and README.md.
+Received frames remain independent; matched logical reports are derived views.
 """
 import json
 import math
@@ -12,6 +12,8 @@ import sys
 import textwrap
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
+
+from acars_reports import interpret_frame as interpret_aircraft_report
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -270,7 +272,10 @@ def fragment_status(frame):
     if sequence:
         status.append('Report %s, part %s%s' % (
             sequence[1], sequence[2], ' (continuation)' if sequence[2] != 'A' else ''))
-    status.append('more blocks follow (ETB)' if frame.get('end') is True else 'final block (no ETB flag)')
+    if 'end' in frame and type(frame['end']) is not bool:
+        status.append('invalid continuation flag; completeness unknown')
+    else:
+        status.append('more blocks follow (ETB)' if frame.get('end') is True else 'final block (no ETB flag)')
     if sequence and sequence[2] != 'A':
         status.append('earlier parts not verified')
     return '; '.join(status)
@@ -402,6 +407,9 @@ def interpret(frame):
         source = None
 
     if label == 'H1' and source == 'DF':
+        report = interpret_aircraft_report(body, frame)
+        if report is not None:
+            return report
         track = interpret_trp70(body, frame)
         if track is not None:
             return track
@@ -565,13 +573,16 @@ class TextTable:
             if info:
                 self.wrapped('    ', ascii_text(info))
         if self.details:
+            if decoded.get('source_location'):
+                self.line('  Input: ' + decoded['source_location'])
             self.line('  Reception: ' + (instant.isoformat() if instant else 'invalid/missing timestamp'))
             self.line('  Profile: ' + (decoded['profile'] or 'unmatched'))
             if isinstance(frame.get('error'), (int, float)) and frame['error'] > 0:
                 self.line('  Reception quality: %s detected parity errors; decoder accepted this frame.' % frame['error'])
             if frame.get('label') == 'H1' and source:
                 self.line('  Source: #%sB / %s' % (source, SOURCES.get(source, source)))
-                self.line('  Frame: ' + fragment_status(frame))
+                assembly = decoded['fields'].get('assembly')
+                self.line('  Frame: ' + (assembly['description'] if assembly else fragment_status(frame)))
             self.line('  Fields: ' + json.dumps(decoded['fields'], ensure_ascii=True, sort_keys=True))
             for note in decoded['notes']:
                 self.line('  Note: ' + note)

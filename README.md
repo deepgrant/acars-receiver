@@ -132,6 +132,55 @@ Fixed reference lines 277-278 demonstrate this layout with an opening `TRP`
 header and the split between parts A and B. Headerless/suffix alignment is a
 local extension of that verified layout; the original frames remain separate.
 
+A321 takeoff Report 04 is interpreted only for the matched IAE `I62024`
+layout. It shows reported time/route, total air temperature, pressure altitude,
+calibrated airspeed, Mach, center of gravity and both engines' pressure ratios,
+exhaust temperatures, fan/core speeds. These fields follow the
+[matched NTSB raw/processed report](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Attachment+9+-+ACARS+Traffic+Log_Redacted-Rel.pdf&ID=8442116#page=26)
+and [Airbus Report 04 description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=171).
+Other A319/A320/A321 engine/configuration layouts stay raw. Weight and fuel
+configuration remain unverified: their raw values and explicitly conditional
+U.S. conversions appear only in details, without assuming those units apply.
+
+The matched A321/IAE `A01/A32101,1,1` / `I62024` engine cruise Report 01
+shows the same environment fields and compares Engine 1 and Engine 2 side by
+side: actual/commanded engine pressure ratio (EPR), exhaust temperature,
+fan N1 and core N2 speed. The compact comparison fits the 60-column minimum.
+Its field order and scales follow the
+[paired raw/engineering Report 01 example](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Attachment+9+-+ACARS+Traffic+Log_Redacted-Rel.pdf&ID=8442116#page=35)
+and [Airbus engine cruise report description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=68).
+Unscaled weight/fuel values and other fields remain available in details.
+
+A321 `A38/A32138,1,1` / `C1TRP` Report 38 shows its route, header time and
+five coordinate slots C2-C6 using signed decimal degrees scaled by 1/10000.
+This is a strict match to the captured A321 layout, including its section
+order and field widths. C6 can cross application blocks. The header omits its
+date: when reception is available, the closest date is explicitly inferred
+and displayed in Eastern time alongside the original UTC clock. Otherwise,
+only the UTC clock is shown. No time or altitude is assigned to individual
+positions; other numeric fields retain unknown meanings and units.
+
+A321/IAE `A40/A32140,1,1` / `I62024` Report 40 shows its header and a qualified
+interpretation of the observed seven-field C3 environment section: total air
+temperature, pressure altitude, calibrated airspeed, Mach and center of gravity.
+These fields are **inferred** from the shared Airbus field pattern, without a
+verified Report 40 dictionary. The normal summary, displayed values and details
+all mark this qualification. Its purpose/trigger and C2/C4 meaning remain
+unknown; gross weight remains raw with unknown scale/units in details.
+
+All four matched aircraft-report layouts share the live and saved-input
+assembly path. Fields appear when complete sections arrive, marked partial
+until every application part from A through the final block is validated.
+The complete derived summary retains each source frame, timestamp, radio
+block ID and file/line in details. Duplicates remain visible, while gaps,
+conflicts, late parts and fast message-number reuse cannot silently complete a
+report. Exact retransmissions are not appended again, including simultaneous
+channel copies whose timestamps differ slightly in reverse order. Assembly
+is limited to 120 seconds, 64 groups and 8,192 ASCII characters per report;
+aircraft, flight, receiver and protocol mode identify each group. New input
+files and invalid input lines reset assembly. Report/header time is separate
+from reception; omitted years are inferred near reception when available.
+
 Recognized CF warning/fault reports show the alert text, its reported time
 separately from reception, reference and flight-phase fields using the
 [BEA field diagrams (p. 51)](https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601e1.en/pdf/f-cp090601e1.en.pdf#page=52).

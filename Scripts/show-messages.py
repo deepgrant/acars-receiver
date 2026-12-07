@@ -12,6 +12,7 @@ import time
 
 from acars_messages import (DEFAULT_CATALOG, ROOT, RED, RESET, TextTable, ascii_text, color_enabled,
                             decode_frame, load_catalog, parse_line)
+from acars_reports import AircraftReportSession
 
 
 class DisplayArgumentParser(argparse.ArgumentParser):
@@ -42,13 +43,18 @@ def requested_color(arguments):
     return mode
 
 
-def show_line(line, location, table, catalog):
+def show_line(line, location, table, catalog, session=None):
     if not line.strip():
         return True
     try:
-        table.write(decode_frame(parse_line(line), catalog))
+        decoded = decode_frame(parse_line(line), catalog)
+        if session is not None:
+            decoded = session.process(decoded, location)
+        table.write(decoded)
         return True
     except (ValueError, UnicodeError) as error:
+        if session is not None:
+            session.reset()
         table.error('Input error: %s: %s' % (location, error))
         return False
 
@@ -66,10 +72,13 @@ def show_files(paths, table, catalog):
     table.header('saved input (not live reception)')
     invalid = 0
     for path in files:
+        # A new file is a provenance boundary, even when adjacent files contain
+        # similarly numbered fragments. Never silently splice across inputs.
+        session = AircraftReportSession()
         table.line('Source: ' + str(path))
         with path.open('rb') as stream:
             for number, line in enumerate(stream, 1):
-                if not show_line(line, '%s:%d' % (path, number), table, catalog):
+                if not show_line(line, '%s:%d' % (path, number), table, catalog, session):
                     invalid += 1
     table.line('%d received blocks displayed; %d invalid input lines.' % (table.count, invalid))
     return 1 if invalid else 0
@@ -90,6 +99,7 @@ def show_live(command, table, catalog):
     buffer = b''
     output_closed = None
     output_failed = False
+    session = AircraftReportSession()
 
     def send_owned(signum):
         if process.poll() is None:
@@ -129,7 +139,7 @@ def show_live(command, table, catalog):
                 if not chunk:
                     selector.unregister(key.fileobj)
                     if buffer:
-                        invalid += not show_line(buffer, 'decoder stdout (final line)', table, catalog)
+                        invalid += not show_line(buffer, 'decoder stdout (final line)', table, catalog, session)
                         buffer = b''
                     # A decoder with closed output cannot provide the display.
                     # Reap it rather than leaving an invisible receiver behind.
@@ -138,7 +148,7 @@ def show_live(command, table, catalog):
                 buffer += chunk
                 while b'\n' in buffer:
                     line, buffer = buffer.split(b'\n', 1)
-                    invalid += not show_line(line, 'decoder stdout', table, catalog)
+                    invalid += not show_line(line, 'decoder stdout', table, catalog, session)
         code = process.wait()
         table.line('%d received blocks displayed; %d invalid output lines.' % (table.count, invalid))
         if code != 0 and not requested_stop:
