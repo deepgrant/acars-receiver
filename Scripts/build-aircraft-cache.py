@@ -192,7 +192,10 @@ def read_mictronics(path, tails=None):
         if not isinstance(rows, dict) or not rows:
             raise ValueError('Empty or unknown Mictronics schema: ' + name)
         for key, row in rows.items():
-            lengths = (3, 4) if name == 'aircrafts.json' else (3,)
+            # indexedDB v536 uses six strings; older exports used three/four.
+            # Registration/type remain at 0/1 in the provider's readsb importer.
+            # Validate every column, but import only those established fields.
+            lengths = (3, 4, 6) if name == 'aircrafts.json' else (3,)
             if (not key or not isinstance(row, list) or len(row) not in lengths
                     or any(not isinstance(value, str) for value in row)):
                 raise ValueError('Unknown Mictronics row schema in %s: %s' % (name, key))

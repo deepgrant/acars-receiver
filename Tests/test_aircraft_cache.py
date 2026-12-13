@@ -117,6 +117,45 @@ class AircraftCacheTests(unittest.TestCase):
         self.assertIn('AIRBUS A-321', rendered.getvalue())
         self.assertIn('source_id', rendered.getvalue())
 
+    def test_six_field_source_imports_only_established_airframe_fields(self):
+        # First row reproduces the layout in the provider's indexedDB v536.
+        self.write_source(aircraft={
+            '004002': ['Z-WPA', 'B732', '00', '', '23677', '1986'],
+            'A00001': ['NTEST', 'A321', '00', 'AAA', '', ''],
+        }, types={'B732': ['BOEING 737-200', 'L2J', 'M'],
+                  'A321': ['AIRBUS A-321', 'L2J', 'M']})
+        self.log.write_text('{"tail":"Z-WPA"}\n{"tail":"NTEST"}\n')
+        document, report = self.success()
+        for tail, aircraft_type, model, icao24 in (
+                ('Z-WPA', 'B732', 'BOEING 737-200', '004002'),
+                ('NTEST', 'A321', 'AIRBUS A-321', 'A00001')):
+            with self.subTest(tail=tail):
+                entry = document['aircraft'][tail]
+                self.assertEqual(set(entry), {'type', 'model', 'source', 'as_of', 'attribution'})
+                self.assertEqual(entry['type'], aircraft_type)
+                self.assertEqual(entry['model'], model)
+                self.assertEqual(entry['attribution']['airframe']['icao24'], icao24)
+                self.assertEqual(entry['attribution']['airframe']['fields'], ['type', 'model'])
+        self.assertEqual(len(report['added']), 2)
+
+    def test_extended_source_rows_remain_strictly_validated_before_publication(self):
+        valid = ['NOTHEARD', 'A321', '00', '', 'synthetic', '2001']
+        invalid_rows = [valid[:2], valid[:5], valid + ['unknown-column']]
+        invalid_rows.extend(valid[:index] + [None] + valid[index + 1:] for index in range(6))
+        self.report.write_bytes(b'previous review report\n')
+        for row in invalid_rows:
+            with self.subTest(row=row):
+                # Even an unrequested registration must pass source validation.
+                self.write_source(aircraft={'A00001': ['NTEST', 'A321', '00'], 'A00002': row})
+                result = self.failure_preserves_catalog()
+                self.assertIn('Unknown Mictronics row schema in aircrafts.json: A00002', result.stderr)
+                self.assertEqual(self.report.read_bytes(), b'previous review report\n')
+
+    def test_six_field_source_still_requires_valid_icao24(self):
+        self.write_source(aircraft={'00400Z': ['NTEST', 'A321', '00', '', '', '']})
+        result = self.failure_preserves_catalog()
+        self.assertIn('Invalid ICAO24', result.stderr)
+
     def test_same_source_replay_keeps_catalog_bytes_mtime_and_check_date(self):
         self.success()
         before, mtime = self.catalog.read_bytes(), self.catalog.stat().st_mtime_ns
