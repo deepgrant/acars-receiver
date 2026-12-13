@@ -86,6 +86,12 @@ terminals also show mode, ICAO type, model, catalog airline and label meaning
 in separate columns. The compact layout wraps messages for ordinary terminals;
 use `-PmessageWidth=220` for all columns. No GUI or web server is involved.
 
+![Live ACARS terminal output showing aircraft messages and a side-by-side engine comparison for flight AA0410](docs/images/acars-receive-terminal.png)
+
+At 19:16:03 Eastern, the first block of AA0410’s engine cruise report shows
+altitude and airspeed. Four seconds later, the next block shows exhaust
+temperature and fan and core speeds for both engines side by side.
+
 Read saved messages without opening the SDR:
 
 ```bash
