@@ -15273,6 +15273,3179 @@
           "confidence": "source-registration-association"
         }
       }
+    },
+    "A6-ECO": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "A6-ECO",
+          "icao24": "896116",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-FEIQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75S",
+      "model": "EMBRAER ERJ-170-200 (short wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-FEIQ",
+          "icao24": "C00B71",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "G-STBA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "G-STBA",
+          "icao24": "40621B",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N1361A": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B763",
+      "model": "BOEING 767-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N1361A",
+          "icao24": "A093F7",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N190UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N190UW",
+          "icao24": "A16A02",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N228JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N228JQ",
+          "icao24": "A1FF90",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N271PH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C680",
+      "model": "CESSNA 680 Citation Sovereign",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N271PH",
+          "icao24": "A2AB80",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N394AF": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "PC12",
+      "model": "PILATUS PC-12",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N394AF",
+          "icao24": "A491AB",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N536EA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N536EA",
+          "icao24": "A6C71C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N563UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N563UW",
+          "icao24": "A733E6",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N655RW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E170",
+      "model": "EMBRAER ERJ-170-100",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N655RW",
+          "icao24": "A8A0D9",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N703UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N703UW",
+          "icao24": "A9618A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N744P": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N744P",
+          "icao24": "AA02AB",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N754UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N754UW",
+          "icao24": "AA2ABC",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N835UA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N835UA",
+          "icao24": "AB6CB0",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N908AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N908AN",
+          "icao24": "AC8CF1",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N971UY": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N971UY",
+          "icao24": "AD8935",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "OE-ILC": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B744",
+      "model": "BOEING 747-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "OE-ILC",
+          "icao24": "440670",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "F-GZNS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "F-GZNS",
+          "icao24": "3965B2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "LX-ZIO": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLEX",
+      "model": "BOMBARDIER BD-700 Global 6000/6500",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "LX-ZIO",
+          "icao24": "4D020C",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N1603": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B763",
+      "model": "BOEING 767-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N1603",
+          "icao24": "A0F46F",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N205NV": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N205NV",
+          "icao24": "A1A5D6",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N218JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N218JQ",
+          "icao24": "A1D811",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N238JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N238JQ",
+          "icao24": "A2270F",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N24211": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N24211",
+          "icao24": "A23A02",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N244JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N244JQ",
+          "icao24": "A23FB2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N25MB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CL35",
+      "model": "BOMBARDIER BD-100 Challenger 350",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N25MB",
+          "icao24": "A2563A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N33264": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N33264",
+          "icao24": "A3A084",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N505JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N505JB",
+          "icao24": "A64D4D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N512AE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N512AE",
+          "icao24": "A668E2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N523JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N523JB",
+          "icao24": "A694DD",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N645JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N645JB",
+          "icao24": "A87898",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N704US": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N704US",
+          "icao24": "A9653D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N705PS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N705PS",
+          "icao24": "A96877",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N783AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N783AN",
+          "icao24": "AA9BB8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N794AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N794AN",
+          "icao24": "AAC6EE",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N807JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N807JB",
+          "icao24": "AAFCA8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N834MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N834MH",
+          "icao24": "AB6851",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N948AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N948AN",
+          "icao24": "AD2AED",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N954WN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B737",
+      "model": "BOEING 737-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N954WN",
+          "icao24": "AD4584",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N640RW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E170",
+      "model": "EMBRAER ERJ-170-100",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N640RW",
+          "icao24": "A866C7",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-GKQB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "DH8D",
+      "model": "DE HAVILLAND DHC-8-400 Dash 8",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-GKQB",
+          "icao24": "C060B2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-GLQG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "DH8D",
+      "model": "DE HAVILLAND DHC-8-400 Dash 8",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-GLQG",
+          "icao24": "C0635B",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-GUBO": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A333",
+      "model": "AIRBUS A-330-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-GUBO",
+          "icao24": "C079A1",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-FDJA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ2",
+      "model": "BOMBARDIER Regional Jet CRJ-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-FDJA",
+          "icao24": "C008D7",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-FEJB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75S",
+      "model": "EMBRAER ERJ-170-200 (short wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-FEJB",
+          "icao24": "C00B7C",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "G-VIIN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "G-VIIN",
+          "icao24": "4006C0",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "HK-5378": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A20N",
+      "model": "AIRBUS A-320neo",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "HK-5378",
+          "icao24": "0ACA28",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N100MA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C750",
+      "model": "CESSNA 750 Citation 10",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N100MA",
+          "icao24": "A005C8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N110HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N110HQ",
+          "icao24": "A02CF1",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N113HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N113HQ",
+          "icao24": "A03816",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N14731": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B737",
+      "model": "BOEING 737-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N14731",
+          "icao24": "A0BF8C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N177DZ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B763",
+      "model": "BOEING 767-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N177DZ",
+          "icao24": "A13391",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N181UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N181UW",
+          "icao24": "A1463A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N199DN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B763",
+      "model": "BOEING 767-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N199DN",
+          "icao24": "A189F2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N202NV": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N202NV",
+          "icao24": "A19AB1",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N217JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N217JQ",
+          "icao24": "A1D45A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N365NW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N365NW",
+          "icao24": "A42020",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N372QS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C680",
+      "model": "CESSNA 680 Citation Sovereign",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N372QS",
+          "icao24": "A43CA8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N419AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A21N",
+      "model": "AIRBUS A-321neo",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N419AN",
+          "icao24": "A4F59C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N504JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N504JB",
+          "icao24": "A64996",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N508AY": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N508AY",
+          "icao24": "A657BF",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N537UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N537UW",
+          "icao24": "A6CC45",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N541EA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N541EA",
+          "icao24": "A6DC08",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N632QS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C68A",
+      "model": "CESSNA 680 Citation Latitude",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N632QS",
+          "icao24": "A84699",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N677AE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E145",
+      "model": "EMBRAER ERJ-145",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N677AE",
+          "icao24": "A8F5BE",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N737US": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N737US",
+          "icao24": "A9E6DF",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N744C": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "FA8X",
+      "model": "DASSAULT Falcon 8X",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N744C",
+          "icao24": "AA0198",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N762AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N762AN",
+          "icao24": "AA4903",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N772XF": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N772XF",
+          "icao24": "AA7288",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N813AW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N813AW",
+          "icao24": "AB1496",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N823NW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A333",
+      "model": "AIRBUS A-330-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N823NW",
+          "icao24": "AB3D41",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N841MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N841MH",
+          "icao24": "AB84AB",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "OE-IGG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLEX",
+      "model": "BOMBARDIER BD-700 Global 6000/6500",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "OE-IGG",
+          "icao24": "44046E",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "C-GLQZ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "DH8D",
+      "model": "DE HAVILLAND DHC-8-400 Dash 8",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "C-GLQZ",
+          "icao24": "C0636E",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "EC-MUD": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A332",
+      "model": "AIRBUS A-330-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "EC-MUD",
+          "icao24": "3455D5",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "HI1141": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B38M",
+      "model": "BOEING 737 MAX 8",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "HI1141",
+          "icao24": "0C43B8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N156PH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CL35",
+      "model": "BOMBARDIER BD-100 Challenger 350",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N156PH",
+          "icao24": "A0E1C6",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N196UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N196UW",
+          "icao24": "A1804C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N225JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N225JQ",
+          "icao24": "A1F46B",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N23708": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B737",
+      "model": "BOEING 737-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N23708",
+          "icao24": "A224FA",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N241JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N241JQ",
+          "icao24": "A2348D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N253AF": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "PC12",
+      "model": "PILATUS PC-12",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N253AF",
+          "icao24": "A21B19",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N33612": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "FA50",
+      "model": "DASSAULT Falcon 50",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N33612",
+          "icao24": "A3AEAF",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N500AE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N500AE",
+          "icao24": "A639F5",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N509AY": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N509AY",
+          "icao24": "A65B76",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N519JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N519JB",
+          "icao24": "A683A8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N538EG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N538EG",
+          "icao24": "A6CE90",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N549UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N549UW",
+          "icao24": "A6FB32",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N600EB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GA6C",
+      "model": "GULFSTREAM G600",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N600EB",
+          "icao24": "A7C7A5",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N6708D": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B752",
+      "model": "BOEING 757-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N6708D",
+          "icao24": "A8DF2C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N718PS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N718PS",
+          "icao24": "A99B1B",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N7509": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GL7T",
+      "model": "BOMBARDIER BD-700 Global 7000/7500",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N7509",
+          "icao24": "AA1D9C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N757UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N757UW",
+          "icao24": "AA35E1",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N786AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N786AN",
+          "icao24": "AAA6DD",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N787AL": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N787AL",
+          "icao24": "AAAA92",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N788AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N788AN",
+          "icao24": "AAAE4B",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N806AW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N806AW",
+          "icao24": "AAF83C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N810AW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N810AW",
+          "icao24": "AB0971",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N835MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N835MH",
+          "icao24": "AB6C08",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N853CC": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "H25B",
+      "model": "HAWKER BEECHCRAFT Hawker 750/850",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N853CC",
+          "icao24": "ABB2B2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N907AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N907AN",
+          "icao24": "AC893A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N950QS": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C68A",
+      "model": "CESSNA 680 Citation Latitude",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N950QS",
+          "icao24": "AD3616",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N977UY": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N977UY",
+          "icao24": "AD9F7F",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N987LP": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "G280",
+      "model": "GULFSTREAM G280",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N987LP",
+          "icao24": "ADC62D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "PH-BQH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "PH-BQH",
+          "icao24": "48436F",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "PH-BQP": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "PH-BQP",
+          "icao24": "4843F3",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "D-AFAU": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLEX",
+      "model": "BOMBARDIER BD-700 Global 6000/6500",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "D-AFAU",
+          "icao24": "3C5835",
+          "match": "unambiguous-hyphen-variant",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N114HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N114HQ",
+          "icao24": "A03BCD",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N138HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N138HQ",
+          "icao24": "A099A7",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N161UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N161UW",
+          "icao24": "A0F73C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N215BB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLF5",
+      "model": "GULFSTREAM 5",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N215BB",
+          "icao24": "A1CC30",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N381DN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N381DN",
+          "icao24": "A45F59",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N625GN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLF5",
+      "model": "GULFSTREAM 5",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N625GN",
+          "icao24": "A82973",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N638NN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ9",
+      "model": "BOMBARDIER Regional Jet CRJ-900",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N638NN",
+          "icao24": "A85CAD",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N654FE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A306",
+      "model": "AIRBUS A-300-600",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N654FE",
+          "icao24": "A89C18",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N722TW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B752",
+      "model": "BOEING 757-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N722TW",
+          "icao24": "A9ACB8",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N820UA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N820UA",
+          "icao24": "AB329E",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N903AA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N903AA",
+          "icao24": "AC7A52",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "TC-MCM": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A333",
+      "model": "AIRBUS A-330-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "TC-MCM",
+          "icao24": "4BB46D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "VT-AEM": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "VT-AEM",
+          "icao24": "8015A5",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "9H-AKJ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B744",
+      "model": "BOEING 747-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "9H-AKJ",
+          "icao24": "4D24A9",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "A7-BAE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "A7-BAE",
+          "icao24": "06A069",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "F-GZNK": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B77W",
+      "model": "BOEING 777-300ER",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "F-GZNK",
+          "icao24": "3965AA",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "G-YMMG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "G-YMMG",
+          "icao24": "4007F2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "HK-5389": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A20N",
+      "model": "AIRBUS A-320neo",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "HK-5389",
+          "icao24": "0ACA5F",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "JY-BAB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B788",
+      "model": "BOEING 787-8 Dreamliner",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "JY-BAB",
+          "icao24": "740822",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N120HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N120HQ",
+          "icao24": "A05470",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N123HQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N123HQ",
+          "icao24": "A05F95",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N17233": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N17233",
+          "icao24": "A12378",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N187PQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ9",
+      "model": "BOMBARDIER Regional Jet CRJ-900",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N187PQ",
+          "icao24": "A15C01",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N191UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N191UW",
+          "icao24": "A16DB9",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N200PQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ9",
+      "model": "BOMBARDIER Regional Jet CRJ-900",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N200PQ",
+          "icao24": "A19357",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N229JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N229JQ",
+          "icao24": "A20347",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N242JQ": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E75L",
+      "model": "EMBRAER ERJ-170-200 (long wing)",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N242JQ",
+          "icao24": "A23844",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N24702": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B737",
+      "model": "BOEING 737-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N24702",
+          "icao24": "A24C73",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N252NV": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N252NV",
+          "icao24": "A2602C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N301VR": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C56X",
+      "model": "CESSNA 560XL Citation XLS",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N301VR",
+          "icao24": "A324F4",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N501BG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N501BG",
+          "icao24": "A63DC7",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N517JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A320",
+      "model": "AIRBUS A-320",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N517JB",
+          "icao24": "A67C3A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N525AE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N525AE",
+          "icao24": "A69B86",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N528EG": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "CRJ7",
+      "model": "BOMBARDIER Regional Jet CRJ-700",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N528EG",
+          "icao24": "A6A711",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N558UW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N558UW",
+          "icao24": "A71EFA",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N629AF": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "PC24",
+      "model": "PILATUS PC-24",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N629AF",
+          "icao24": "A837B2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N713TW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B752",
+      "model": "BOEING 757-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N713TW",
+          "icao24": "A988F0",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N759AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N759AN",
+          "icao24": "AA3B85",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N778XF": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N778XF",
+          "icao24": "AA88D2",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N799AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B772",
+      "model": "BOEING 777-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N799AN",
+          "icao24": "AAD981",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N806NW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A333",
+      "model": "AIRBUS A-330-300",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N806NW",
+          "icao24": "AAF968",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N807LA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GL7T",
+      "model": "BOMBARDIER BD-700 Global 7000/7500",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N807LA",
+          "icao24": "AAFCD9",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N818ME": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLF4",
+      "model": "GULFSTREAM 4",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N818ME",
+          "icao24": "AB282C",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N81GK": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GLF4",
+      "model": "GULFSTREAM 4",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N81GK",
+          "icao24": "AB07A3",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N822SY": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N822SY",
+          "icao24": "AB39F0",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N824AW": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N824AW",
+          "icao24": "AB3FCC",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N832MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N832MH",
+          "icao24": "AB60E3",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N836MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N836MH",
+          "icao24": "AB6FBF",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N839MH": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B764",
+      "model": "BOEING 767-400",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N839MH",
+          "icao24": "AB7AE4",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N861TX": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "C750",
+      "model": "CESSNA 750 Citation 10",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N861TX",
+          "icao24": "ABD44D",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N881HM": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "GALX",
+      "model": "GULFSTREAM G200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N881HM",
+          "icao24": "AC2247",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N894AT": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B712",
+      "model": "BOEING 717-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N894AT",
+          "icao24": "AC5442",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N917AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N917AN",
+          "icao24": "ACB0B9",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N918AE": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "E145",
+      "model": "EMBRAER ERJ-145",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N918AE",
+          "icao24": "ACB468",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N929JB": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A321",
+      "model": "AIRBUS A-321",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N929JB",
+          "icao24": "ACE063",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N943AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N943AN",
+          "icao24": "AD185A",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N973AN": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "B738",
+      "model": "BOEING 737-800",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N973AN",
+          "icao24": "AD8ED7",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "YU-ARD": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A332",
+      "model": "AIRBUS A-330-200",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "YU-ARD",
+          "icao24": "4C0223",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
+    },
+    "N896UA": {
+      "source": "https://github.com/Mictronics/aircraft-database",
+      "as_of": "2026-12-07",
+      "type": "A319",
+      "model": "AIRBUS A-319",
+      "attribution": {
+        "airframe": {
+          "source_id": "mictronics-534-9b5b7571b3b9",
+          "fields": [
+            "type",
+            "model"
+          ],
+          "registration": "N896UA",
+          "icao24": "AC5D61",
+          "match": "exact-registration",
+          "confidence": "source-registration-association"
+        }
+      }
     }
   },
   "sources": {
