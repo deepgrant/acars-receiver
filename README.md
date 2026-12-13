@@ -1,7 +1,8 @@
 # ACARS Receiver
 
-Receive traditional VHF ACARS with an RTL-SDR on the Mac Studio M1 Max and
-preserve decoded JSON for a future UI. The Raspberry Pi ADS-B feed uses its
+Receive traditional VHF ACARS with an RTL-SDR on the Mac Studio M1 Max,
+read messages in an ASCII console table, and preserve original decoded JSON.
+The Raspberry Pi ADS-B feed uses its
 own receiver.
 
 The Groovy Gradle build follows the task structure: native
@@ -77,6 +78,213 @@ and fails if the decoder fails. A quiet capture with no messages is allowed.
 It saves `outputs/acars-macos-arm64/data/v4-test.jsonl`. Continuous logs are
 `outputs/acars-macos-arm64/data/acars_YYYYMMDD.jsonl`; timestamps and rotation use UTC.
 
+## Readable message display
+
+`receive` displays an ASCII table with Eastern reception times, aircraft,
+flight, label, block ID, message sequence number and interpreted text. Wide
+terminals also show mode, ICAO type, model, catalog airline and label meaning
+in separate columns. The compact layout wraps messages for ordinary terminals;
+use `-PmessageWidth=220` for all columns. No GUI or web server is involved.
+
+![Live ACARS terminal output showing aircraft messages and a side-by-side engine comparison for flight AA0410](docs/images/acars-receive-terminal.png)
+
+At 19:16:03 Eastern, the first block of AA0410’s engine cruise report shows
+altitude and airspeed. Four seconds later, the next block shows exhaust
+temperature and fan and core speeds for both engines side by side.
+
+Read saved messages without opening the SDR:
+
+```bash
+./gradlew -q decodeMessages
+./gradlew -q decodeMessages -PmessageWidth=220
+./gradlew -q decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/acars_20261012.jsonl
+./gradlew -q decodeMessages -PmessageInput=outputs/acars-macos-arm64/data -PmessageDetails=true
+```
+
+The default input is the fixed 478-frame reference snapshot. A directory reads
+its `*.jsonl` files in filename order, keeping each file's original line order.
+Rows are received blocks: retransmissions, empty responses and fragments stay
+separate. `end: true` appears as `[more blocks follow]`; a final block alone
+does not establish a complete report. Invalid input lines report their file
+and line number, and make the command fail after valid frames are displayed.
+Saved input is always labeled as saved, rather than new reception.
+
+The first profiles interpret the verified decimal-degree `FST01` position,
+route, flight level and explicit Celsius temperature token; FMC `POS` degree/
+minute coordinates, waypoints and times; tagged FMC `PRG` destination/runway;
+Media Advisory link events; and short OOOI event forms. Other payloads stay
+readable as sent. Unknown numeric fields retain unknown units. FMC application
+checksums and binary ADS-C/CPDLC payloads are not decoded in this display.
+`1L` stays airline-specific, `_d` is demand/response, and legacy flight
+identifiers such as `NW0182` are not automatically assigned an airline.
+
+Widebody `#DFB` weather-track rows use a strict, 70-character `TRP` profile:
+decimal-degree position, pressure altitude in feet, true airspeed (TAS) in knots
+and static air temperature (SAT) in Celsius. Headerless continuation blocks
+require a plausible message part and at least two matching complete rows.
+An aligned leading fragment can expose TAS/SAT while its missing position and
+altitude stay absent. Each sample has its own readable line; `[B/final]` means
+part B is the final received block, not that earlier parts were received.
+Raw fragments, other numeric/state fields and `OFF` remain uninterpreted in
+the detailed view. No samples are joined across frames, and report/header time
+is not assigned to individual samples. Payload CRLF/LF are shown as line breaks;
+other control characters remain escaped.
+
+The supported weather fields and units follow the pinned Airframes
+[TRP decoder](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/plugins/Label_H1_TRP.ts),
+[widebody tests](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/plugins/Label_H1_TRP.test.ts)
+and [observation field definitions](https://github.com/airframesio/acars-decoder-typescript/blob/aacbd17eb09cbc4456c13bb545e54f1f0eafd823/lib/types/weather_observation.ts).
+Fixed reference lines 277-278 demonstrate this layout with an opening `TRP`
+header and the split between parts A and B. Headerless/suffix alignment is a
+local extension of that verified layout; the original frames remain separate.
+
+A321 takeoff Report 04 is interpreted only for the matched IAE `I62024`
+layout. It shows reported time/route, total air temperature, pressure altitude,
+calibrated airspeed, Mach, center of gravity and both engines' pressure ratios,
+exhaust temperatures, fan/core speeds. These fields follow the
+[matched NTSB raw/processed report](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Attachment+9+-+ACARS+Traffic+Log_Redacted-Rel.pdf&ID=8442116#page=26)
+and [Airbus Report 04 description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=171).
+Other A319/A320/A321 engine/configuration layouts stay raw. Weight and fuel
+configuration remain unverified: their raw values and explicitly conditional
+U.S. conversions appear only in details, without assuming those units apply.
+
+The matched A321/IAE `A01/A32101,1,1` / `I62024` engine cruise Report 01
+shows the same environment fields and compares Engine 1 and Engine 2 side by
+side: actual/commanded engine pressure ratio (EPR), exhaust temperature,
+fan N1 and core N2 speed. The compact comparison fits the 60-column minimum.
+Its field order and scales follow the
+[paired raw/engineering Report 01 example](https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&FileName=Attachment+9+-+ACARS+Traffic+Log_Redacted-Rel.pdf&ID=8442116#page=35)
+and [Airbus engine cruise report description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=68).
+Unscaled weight/fuel values and other fields remain available in details.
+
+A321 `A38/A32138,1,1` / `C1TRP` Report 38 shows its route, header time and
+five coordinate slots C2-C6 using signed decimal degrees scaled by 1/10000.
+This is a strict match to the captured A321 layout, including its section
+order and field widths. C6 can cross application blocks. The header omits its
+date: when reception is available, the closest date is explicitly inferred
+and displayed in Eastern time alongside the original UTC clock. Otherwise,
+only the UTC clock is shown. No time or altitude is assigned to individual
+positions; other numeric fields retain unknown meanings and units.
+
+A321/IAE `A40/A32140,1,1` / `I62024` Report 40 shows its header and a qualified
+interpretation of the observed seven-field C3 environment section: total air
+temperature, pressure altitude, calibrated airspeed, Mach and center of gravity.
+These fields are **inferred** from the shared Airbus field pattern, without a
+verified Report 40 dictionary. The normal summary, displayed values and details
+all mark this qualification. Its purpose/trigger and C2/C4 meaning remain
+unknown; gross weight remains raw with unknown scale/units in details.
+
+All four matched aircraft-report layouts share the live and saved-input
+assembly path. Fields appear when complete sections arrive, marked partial
+until every application part from A through the final block is validated.
+The complete derived summary retains each source frame, timestamp, radio
+block ID and file/line in details. Duplicates remain visible, while gaps,
+conflicts, late parts and fast message-number reuse cannot silently complete a
+report. Exact retransmissions are not appended again, including simultaneous
+channel copies whose timestamps differ slightly in reverse order. Assembly
+is limited to 120 seconds, 64 groups and 8,192 ASCII characters per report;
+aircraft, flight, receiver and protocol mode identify each group. New input
+files and invalid input lines reset assembly. Report/header time is separate
+from reception; omitted years are inferred near reception when available.
+
+Recognized CF warning/fault reports show the alert text, its reported time
+separately from reception, reference and flight-phase fields using the
+[BEA field diagrams (p. 51)](https://bea.aero/fileadmin/documents/docspa/2009/f-cp090601e1.en/pdf/f-cp090601e1.en.pdf#page=52).
+Affirmative warnings, faults and contextual diagnostic errors appear in ANSI
+red. Generic CF reports, explicit clear/no-fault messages, link status and
+accepted-frame parity corrections do not. Color defaults to `auto`: the wrapper
+preserves the original terminal status, and redirected files/pipes stay clean.
+Use `-PmessageColor=always` to force red, or `-PmessageColor=never` to disable it
+(`--color` for direct Python use). Auto also honors `NO_COLOR`, `TERM=dumb` and
+Gradle's `--console=plain`. Only formatter-generated escapes are emitted;
+payload controls stay escaped, and colors do not change wrapping or raw logs.
+
+[config/message-aircraft.json](config/message-aircraft.json) supplies the
+offline registration catalog with sourced ICAO types, models and, where known,
+airlines. Entries may contain only some of those fields. Airline means a dated
+catalog association; its date may differ from reception. Unknown values display `-`. Nothing
+is looked up online during reception or replay. Use `-PmessageCatalog=/path/to/catalog.json`
+to supply a replacement with an `aircraft` object, at least one of `type`, `model`
+or `airline` per entry, and nonempty `source` and `as_of` fields. Registration
+matching ignores case, prefers an exact registration, and accepts omitted hyphens
+only when unambiguous. Differently positioned hyphens are not equivalent.
+`-PmessageDetails=true` adds interpreted fields, catalog attribution and original
+frame content as JSON. Display controls are escaped so a payload cannot send
+terminal commands. Live and saved display share these options.
+
+Update the source-controlled catalog explicitly when wanted:
+
+```sh
+./gradlew buildAircraftCache
+./gradlew buildAircraftCache -PaircraftBtsPeriod=2026-09
+```
+
+`buildAircraftCache` reads only `acars_YYYYMMDD.jsonl` files in
+`outputs/acars-macos-arm64/data` by default. It fetches the
+[Mictronics aircraft database](https://github.com/Mictronics/aircraft-database)
+archive and adds type/model associations for registrations actually heard.
+It does not use the database's operator-name list as proof of the aircraft's
+airline. Selecting `aircraftBtsPeriod=YYYY-MM` also fetches that month's
+[BTS marketing-carrier on-time dataset](https://transtats.bts.gov/)
+and the BTS Airline ID lookup. Only `DOT_ID_Operating_Airline` on noncancelled
+flights supports operator enrichment. The operator must be unambiguous across
+the supplied monthly observations; its most recent observation date is retained.
+That dated association is separate from the ACARS flight number, marketing
+carrier and registration owner, and does not establish the operator today.
+Without BTS, type/model-only entries are useful and valid.
+
+Existing entries, model detail, airline, dates, source attribution and extra
+keys are retained. The task fills missing fields and reports disagreements to
+`build/aircraft-cache/review.json`; it never replaces or deletes entries based
+on age, absence, a general family description or an apparent change of type.
+A type conflict or changed previously attributed ICAO24 leaves the entire
+entry untouched for review, including any missing operator or model fields.
+Retirement or registration reassignment needs explicit trustworthy evidence
+and a reviewed catalog edit. An operator name discrepancy can reflect spelling
+or corporate naming and is not evidence of reassignment.
+
+Sources are recorded once by version/period and SHA-256 in the catalog's
+`sources` object, with entry attribution identifying the source registration,
+ICAO24, match method and confidence basis. Mictronics additions are derived
+from its ODC-By-1.0 database and retain attribution and the
+[license text](config/aircraft-cache-ODC-By-1.0.txt). The confidence values describe
+how a source was matched, not independently verified current status. BTS
+observations retain their operating carrier ID and observation date separately.
+
+For a reproducible offline run, supply downloaded source files and a fixed
+check date; the archives and downloads stay outside Git:
+
+```sh
+./gradlew --offline buildAircraftCache \
+  -PaircraftSource=/path/to/indexedDB.zip \
+  -PaircraftSourceSha256=ARCHIVE_SHA256 \
+  -PaircraftBtsPeriod=2026-09 \
+  -PaircraftBtsSource=/path/to/bts-2026-09.zip \
+  -PaircraftBtsCarriers=/path/to/carrier-lookup.csv \
+  -PaircraftCheckDate=2026-12-06
+```
+
+Omit the three BTS properties for an airframe-only run. `-PaircraftInput` selects
+another saved JSONL file or a directory of daily logs; `-PmessageCatalog` selects
+an alternate catalog and `-PaircraftCacheReport` selects the review report.
+Direct Python use also accepts repeated `--input` paths. `--offline` can use
+previously downloaded files under `build/aircraft-cache`; it never fetches
+missing files. The command validates inputs before atomic catalog publication,
+rejects unknown source schemas and malformed JSON, and checks concurrent catalog
+edits while holding a short publication lock. Unusable received registration
+strings are reported and skipped without repairing them or altering raw frames.
+A still-incomplete final JSON line aborts safely; rerun after the receiver finishes
+that line. Replaying the same sources preserves existing check dates and leaves
+unchanged catalog bytes and modification time alone. This task neither opens
+the SDR nor depends on native build or hardware tasks.
+
+The native decoder still appends its original JSON directly to the same daily
+files. The Python formatter changes only stdout and stops/reaps only the
+launcher/decoder it owns. The portable bundle's direct `start-acars.command`
+keeps its existing full-text display and Java/Python-independent behavior.
+Bounded `capture` keeps its existing lifecycle and full-text console; read its
+saved JSON with `decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/<captureName>.jsonl`.
+
 ## Tasks
 
 | Task | Purpose |
@@ -93,6 +301,8 @@ It saves `outputs/acars-macos-arm64/data/v4-test.jsonl`. Continuous logs are
 | `test` | Test capture lifecycle and device selection using fake executables. |
 | `verifyWrapper` | Check the wrapper JAR against the official Gradle 9.8.1 checksum. |
 | `checkSdr`, `receive`, `capture` | Explicit hardware operations; never dependencies of `build` or `test`. |
+| `decodeMessages` | Interpret saved JSONL in an ASCII table; no hardware dependencies. |
+| `buildAircraftCache` | Explicitly add sourced aircraft metadata from daily logs; preserve entries and write a review report. |
 | `clean` | Remove Gradle-owned native sources, caches and staging under `build/`. |
 
 `clean` preserves the installed standalone bundle and all reception data in
@@ -113,6 +323,12 @@ changes to the Mac's global Xcode selection.
 - `build/`: Gradle-owned checkouts, CMake outputs and staging; ignored by Git.
 - `outputs/acars-macos-arm64/data/`: preserved live JSON; ignored by Git.
 - `docs/setup-history.md`: hardware calibration and reception history.
+- [ACARS message interpretation and UI design reference](docs/acars-message-interpretation-and-ui-design.md):
+  JSON fields, examples from the October 12 log, and proposed UI considerations.
+- [ACARS UI visual references](docs/acars-ui-reference.md): locally saved cockpit
+  photographs and ideas for message views, status, and flight summaries.
+- [ACARS report-format OSINT research](docs/acars-report-formats-osint.md): public
+  report structures, source revisions, and alignment of the N16732 numeric fragments.
 
 V4 live reception was verified on October 12, 2026: four messages from N584QS
 on 131.725 MHz, all with zero reported parity errors, including airport-status
