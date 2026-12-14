@@ -11,6 +11,7 @@ import re
 
 from acars_report_session import ReportLayout, ReportSession, scan_sections, timestamp
 from acars_takeoff import EASTERN, LAYOUT as TAKEOFF, PATTERNS as TAKEOFF_PATTERNS, report_time
+from acars_cruise import LAYOUT as CRUISE
 
 
 NTSB_SOURCE = ('https://data.ntsb.gov/Docket/Document/docBLOB?FileExtension=pdf&'
@@ -263,7 +264,7 @@ def view(report, frame, *, status=None, groups=None, assembly=None):
 REPORT01 = ReportLayout('01', PREFIX01, 'a321-iae-report01-v1', scan01, parse01, view)
 REPORT38 = ReportLayout('38', PREFIX38, 'a321-report38-trp-v1', scan38, parse38, view)
 REPORT40 = ReportLayout('40', PREFIX40, 'a321-iae-report40-inferred-v1', scan40, parse40, view)
-LAYOUTS = (TAKEOFF, REPORT01, REPORT38, REPORT40)
+LAYOUTS = (TAKEOFF, REPORT01, REPORT38, REPORT40, CRUISE)
 
 
 def interpret_frame(body, frame):
@@ -271,7 +272,8 @@ def interpret_frame(body, frame):
         if not body.startswith(layout.prefix):
             continue
         complete = (('end' not in frame or type(frame['end']) is bool)
-                    and frame.get('end') is not True and body.endswith('/')
+                    and frame.get('end') is not True
+                    and (body.endswith('/') or (layout is CRUISE and body.endswith('/:')))
                     and bool(re.fullmatch(r'[A-Z][0-9]{2}A', frame.get('msgno', ''))))
         report = layout.parse(body, frame, complete=complete)
         return layout.view(report, frame) if report is not None else None

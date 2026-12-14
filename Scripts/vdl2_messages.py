@@ -200,7 +200,9 @@ def decode_vdl2(record, catalog=None, all_frames=False, instant=None, defer_xid=
                 'msgno': number + sequence if numbered else '',
                 'block_id': string(acars, 'blk_id'), 'text': prefix + body,
                 'end': acars.get('more', False)}
-        decoded = decode_frame(view, catalog)
+        allow_payload = acars.get('crc_ok') is not False
+        decoded = decode_frame(view, catalog, allow_payload=allow_payload)
+        decoded['payload_interpretation_allowed'] = allow_payload
         decoded['kind'] = 'acars'
         decoded['native_reassembly'] = string(acars, 'reassembly')
         # A completed native payload may contain several radio blocks. Its
@@ -208,10 +210,11 @@ def decode_vdl2(record, catalog=None, all_frames=False, instant=None, defer_xid=
         if decoded['native_reassembly'] == 'complete':
             decoded.setdefault('display_lines', []).append('Native ACARS reassembly: complete')
         if acars.get('crc_ok') is False:
+            decoded.setdefault('display_lines', []).append('Native ACARS CRC check failed; payload interpretation withheld.')
             decoded['notes'].append('Native ACARS CRC check failed; payload may be damaged.')
         decoded['fields']['vdl2'] = dict(fields, reassembly=decoded['native_reassembly'])
         cpdlc = dict(protocols(acars)).get('cpdlc')
-        if cpdlc is not None:
+        if cpdlc is not None and allow_payload:
             explicit = native_text(cpdlc)
             if explicit:
                 decoded['summary'] = 'CPDLC: ' + explicit[0]

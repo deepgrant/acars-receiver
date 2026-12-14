@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 from acars_reports import interpret_frame as interpret_aircraft_report
+from acars_r721 import interpret_frame as interpret_r721
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -398,7 +399,7 @@ def position_text(position):
                               abs(lon), 'E' if lon >= 0 else 'W')
 
 
-def interpret(frame):
+def interpret(frame, allow_payload=True):
     """Only dispatch when both label and a supported layout match."""
     label = frame.get('label', '')
     text = frame.get('text', '')
@@ -408,6 +409,9 @@ def interpret(frame):
     if not isinstance(text, str):
         result['summary'] = str(text)
         result['notes'].append('Non-string text field; no payload interpretation')
+        return result
+    if not allow_payload:
+        result['notes'].append('Payload interpretation withheld; original text shown.')
         return result
 
     # This FST01 variant uses decimal degrees, unlike the FMC POS profile.
@@ -456,6 +460,10 @@ def interpret(frame):
         alert = interpret_cf(body, frame)
         if alert is not None:
             return alert
+    if label == 'H1' and source == 'T8':
+        report = interpret_r721(body, frame)
+        if report is not None:
+            return report
 
     # Degrees plus minutes in tenths, not decimal degrees. Unparsed fields
     # and any application checksum remain visible in the original payload.
@@ -523,13 +531,13 @@ def interpret(frame):
     return result
 
 
-def decode_frame(frame, catalog=None):
+def decode_frame(frame, catalog=None, *, allow_payload=True):
     if not isinstance(frame, dict):
         raise ValueError('Expected a JSON object for an ACARS frame')
     for field in ('label', 'mode', 'tail', 'flight', 'msgno', 'block_id'):
         if field in frame and not isinstance(frame[field], str):
             raise ValueError('Expected string field: ' + field)
-    decoded = interpret(frame)
+    decoded = interpret(frame, allow_payload=allow_payload)
     instant = reception_time(frame.get('timestamp'))
     catalog = catalog or {}
     metadata = catalog.get(catalog_registration(catalog, frame.get('tail', '')), {})

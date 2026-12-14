@@ -41,7 +41,8 @@ class Consumer:
                 # Native completed/in-progress messages already belong to the
                 # decoder's assembly context. Only original blocks may join the
                 # existing independent #DFB application report session.
-                if session is not None and decoded['native_reassembly'] in ('', 'unknown', 'skipped'):
+                if (session is not None and decoded['payload_interpretation_allowed']
+                        and decoded['native_reassembly'] in ('', 'unknown', 'skipped')):
                     vdl2_fields = decoded['fields']['vdl2']
                     decoded = session.process(decoded, location)
                     decoded['fields']['vdl2'] = vdl2_fields

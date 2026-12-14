@@ -134,6 +134,12 @@ completion remains unconfirmed. XID positions are approximate: coordinates have
 0.1-degree resolution and reported altitude uses 1,000-foot steps
 ([ETSI EN 301 841-2, section 5.3.2.5.4](https://www.etsi.org/deliver/etsi_en/301800_301899/30184102/01.02.01_60/en_30184102v010201p.pdf#page=48)).
 
+Both paths also display the matched A321 `REP001`/`REP002` and A220
+`R721V0201` reports described below. Add `-PmessageDetails=true` to
+`receiveVdl2`, or `--details` to saved replay, for interpreted fields, source
+parts and original nested native JSON. Native ACARS payloads with a failed CRC
+remain visible as received and are excluded from report interpretation and assembly.
+
 Address-to-registration lookup uses the offline aircraft catalog first. An absent
 address may use a checksum-verified radio registration observed within six hours.
 Flight identifiers come only from compatible checksum-verified ACARS observed
@@ -228,6 +234,31 @@ Its field order and scales follow the
 and [Airbus engine cruise report description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=68).
 Unscaled weight/fuel values and other fields remain available in details.
 
+A321 `A321,dddddd,1,1,TB000000/REP001,64,01,4` engine cruise and `REP002`
+cruise performance reports support the observed `W52053`/`W52071` layouts.
+They show recorded time, route and environment fields. CE records aircraft
+conditions; REP002 CN adds a second set, following the
+[Airbus cruise report description](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=70).
+EC/EE provide Engine 1 and Engine 2 serial numbers, operating hours and cycles
+side by side.
+The common ESN/EHRS/ECYC header follows the
+[NASA ACARS report example](https://ntrs.nasa.gov/api/citations/19950018204/downloads/19950018204.pdf#page=81)
+and [Airbus report header definition](https://www.theairlinepilots.com/forumarchive/concepts-procedures/performance-monitoring.pdf#page=155).
+Section order, widths and the final `/:` must match. Other engine measurements,
+gross weight and undocumented sections retain their raw values and unknown units
+in details; the display makes no engine health assessment.
+
+A220 `#T8B R721V0201` reports require the observed `180302` / `5318410-07`
+header and complete `/O` layout. They show explicit aircraft, route, callsign
+and recorded date/time fields; the recorded timezone is **inferred as UTC**.
+Position, candidate engine IDs and air-data meanings/scales are **inferred**,
+with that qualification in the normal display and details. Candidate channels
+appear side by side without assigning them to engines. No A220 vendor field
+dictionary has been verified; agreement with the
+[ideal temperature/Mach relation](https://www.nasa.gov/aeronautics/aeronautics-stem/bga/stagnation-temperature/)
+supports a consistency check, not a field definition. Numeric slots and original
+frames remain available in details. Incomplete or unmatched versions stay raw.
+
 A321 `A38/A32138,1,1` / `C1TRP` Report 38 shows its route, header time and
 five coordinate slots C2-C6 using signed decimal degrees scaled by 1/10000.
 This is a strict match to the captured A321 layout, including its section
@@ -245,9 +276,10 @@ verified Report 40 dictionary. The normal summary, displayed values and details
 all mark this qualification. Its purpose/trigger and C2/C4 meaning remain
 unknown; gross weight remains raw with unknown scale/units in details.
 
-All four matched aircraft-report layouts share the live and saved-input
-assembly path. Fields appear when complete sections arrive, marked partial
-until every application part from A through the final block is validated.
+All matched `#DFB` aircraft-report layouts share the live and saved-input
+assembly path, including VDL2. Fields appear when complete sections arrive,
+marked partial until every application part from A through the final block has
+been validated.
 The complete derived summary retains each source frame, timestamp, radio
 block ID and file/line in details. Duplicates remain visible, while gaps,
 conflicts, late parts and fast message-number reuse cannot silently complete a
