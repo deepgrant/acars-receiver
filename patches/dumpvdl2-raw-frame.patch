@@ -1,0 +1,29 @@
+diff --git a/src/avlc.c b/src/avlc.c
+--- a/src/avlc.c
++++ b/src/avlc.c
+@@ -417,6 +417,15 @@ static void avlc_format_json(la_vstring *vstr, void const *data) {
+ 	ASSERT(data);
+ 
+ 	avlc_frame_t const *f = data;
++	// Retain the original received frame even when higher layers reassemble it.
++	if(f->q->frame->len > 0) {
++		char *hex = XCALLOC(f->q->frame->len * 2 + 1, sizeof(char));
++		for(uint32_t i = 0; i < f->q->frame->len; i++) {
++			snprintf(hex + i * 2, 3, "%02x", f->q->frame->buf[i]);
++		}
++		la_json_append_string(vstr, "raw_frame", hex);
++		XFREE(hex);
++	}
+ 	// Air/Ground bit applies to the src addr, but it resides in the dst address field
+ 	avlc_addr_format_as_json(vstr, "src", f->src, f->dst.a_addr.status);
+ 	avlc_addr_format_as_json(vstr, "dst", f->dst, -1);
+diff --git a/src/version.cmake b/src/version.cmake
+--- a/src/version.cmake
++++ b/src/version.cmake
+@@ -1,5 +1,6 @@
+ set (VERSION "char const * const DUMPVDL2_VERSION=\"")
+ execute_process(COMMAND git describe --always --tags --dirty
++		WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}"
+ 		OUTPUT_VARIABLE GIT_VERSION
+ 		ERROR_QUIET
+ 		OUTPUT_STRIP_TRAILING_WHITESPACE)

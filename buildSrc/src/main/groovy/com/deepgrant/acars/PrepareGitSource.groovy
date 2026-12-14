@@ -44,7 +44,7 @@ abstract class PrepareGitSource extends DefaultTask {
     File source = sourceDirectory.get().asFile
     if (!source.exists() || source.list().length == 0) {
       if (offline.get()) {
-        throw new GradleException('Pinned sources are missing. Run fetchSources without --offline first.')
+        throw new GradleException("Pinned sources are missing. Run ${name} without --offline first.")
       }
       source.parentFile.mkdirs()
       logger.lifecycle("Fetching ${repositoryUrl.get()} at ${revision.get()}")

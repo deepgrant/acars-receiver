@@ -77,6 +77,18 @@ class AircraftCacheTests(unittest.TestCase):
     def write_catalog(self, entries):
         self.catalog.write_text(json.dumps({'custom': {'preserve': 1}, 'aircraft': entries}))
 
+    def native_vdl2(self, tail='.NTEST', address='A00001', uplink=False, **quality):
+        acars = dict(err=False, crc_ok=True, reg=tail)
+        acars.update(quality)
+        aircraft = {'type': 'Aircraft', 'addr': address}
+        ground = {'type': 'Ground station', 'addr': '123456'}
+        return {'vdl2': {'app': {'name': 'dumpvdl2'}, 't': {'sec': 1797255900},
+            'avlc': {'frame_type': 'I', 'src': ground if uplink else aircraft,
+                     'dst': aircraft if uplink else ground, 'acars': acars}}}
+
+    def write_vdl2(self, *frames):
+        self.log.write_text(''.join(json.dumps(frame) + '\n' for frame in frames))
+
     def write_bts(self, rows, zip_csv=True):
         self.bts = self.root / ('flights.zip' if zip_csv else 'flights.csv')
         buffer = io.StringIO()
@@ -235,6 +247,136 @@ class AircraftCacheTests(unittest.TestCase):
         document, report = self.success('--input', self.root)
         self.assertEqual(report['frames'], 1)
         self.assertEqual(set(document['aircraft']), {'NTEST'})
+
+    def test_vdl2_saved_file_uses_clean_paired_address_and_preserves_raw_bytes(self):
+        self.write_vdl2(self.native_vdl2(tail=' ..ntest. '),
+                        self.native_vdl2(tail='.NTEST', uplink=True),
+                        self.native_vdl2(tail='.cfejf', address='a00002'))
+        before = self.log.read_bytes()
+        document, report = self.success()
+        self.assertEqual(set(document['aircraft']), {'NTEST', 'C-FEJF'})
+        self.assertEqual(document['aircraft']['C-FEJF']['attribution']['airframe']['icao24'], 'A00002')
+        self.assertEqual(len(report['vdl2_verified_associations']), 2)
+        self.assertEqual(report['registrations'], 2)
+        self.assertEqual(report['frames'], 3)
+        self.assertEqual(before, self.log.read_bytes())
+
+    def test_explicit_vdl2_directory_includes_daily_segments_but_default_stays_acars_only(self):
+        native = json.dumps(self.native_vdl2()) + '\n'
+        (self.root / 'vdl2-20261214.jsonl').write_text(native)
+        (self.root / 'vdl2-20261214-2.jsonl').write_text(native)
+        (self.root / 'vdl2-capture.jsonl').write_text('not json\n')
+        (self.root / 'vdl2-20261214-0.jsonl').write_text('not json\n')
+        (_, files, frames, _, pairs, _) = cache_module.read_registrations([self.root], include_vdl2=False)
+        self.assertEqual((files, frames, dict(pairs)), (1, 1, {}))
+        document, report = self.success('--input', self.root)
+        self.assertEqual(report['log_files'], 3)
+        self.assertEqual(report['frames'], 3)
+        self.assertEqual(set(document['aircraft']), {'NTEST'})
+
+    def test_vdl2_link_errors_missing_crc_and_invalid_pairings_are_ignored(self):
+        frames = [self.native_vdl2(err=True), self.native_vdl2(crc_ok=False),
+                  self.native_vdl2(err=0), self.native_vdl2(tail=''),
+                  self.native_vdl2(address='FFFFFF'), self.native_vdl2(address='000000'),
+                  self.native_vdl2(address='A0000Z'), self.native_vdl2(tail='.G<STBH')]
+        frames[0]['vdl2']['avlc'].pop('acars')
+        frames.append(self.native_vdl2())
+        frames[-1]['vdl2']['avlc']['acars'].pop('crc_ok')
+        frames.append(self.native_vdl2())
+        frames[-1]['vdl2']['avlc']['dst'] = {'type': 'Aircraft', 'addr': 'A00002'}
+        self.write_vdl2(*frames)
+        document, report = self.success()
+        self.assertEqual(document['aircraft'], {})
+        self.assertEqual(report['vdl2_verified_associations'], [])
+        self.assertEqual(sum(report['ignored_vdl2_frames'].values()), len(frames) - 1)
+        self.assertEqual(report['unusable_received_tails'][0]['tail'], 'G<STBH')
+
+    def test_vdl2_conflicting_heard_addresses_or_registrations_do_not_enrich(self):
+        cases = [(self.native_vdl2(), self.native_vdl2(address='A00003')),
+                 (self.native_vdl2(), self.native_vdl2(tail='.NOTHER'))]
+        for frames in cases:
+            with self.subTest(frames=frames):
+                self.write_vdl2(*frames)
+                before = self.catalog.read_bytes()
+                document, report = self.success()
+                self.assertEqual(before, self.catalog.read_bytes())
+                self.assertEqual(document['aircraft'], {})
+                self.assertTrue(all(item['reason'].startswith('vdl2-conflicting-received-')
+                                    for item in report['review']))
+
+    def test_vdl2_source_address_disagreement_preserves_entire_existing_entry(self):
+        original = self.curated()
+        del original['airline']
+        self.write_catalog({'NTEST': original})
+        self.write_vdl2(self.native_vdl2(address='A00099'))
+        before = self.catalog.read_bytes()
+        args = self.write_bts([['2026-09-12', 'NTEST', 100, '0.00', 200, 'RE']])
+        _, report = self.success(*args)
+        self.assertEqual(before, self.catalog.read_bytes())
+        self.assertEqual(report['review'][0]['reason'], 'vdl2-source-icao24-disagreement')
+
+    def test_vdl2_conflict_also_blocks_traditional_alias_in_mixed_inputs(self):
+        self.write_vdl2(self.native_vdl2(tail='.C-FEJF', address='A00099'))
+        with self.log.open('a') as stream:
+            stream.write('{"tail":"CFEJF"}\n')
+        document, report = self.success()
+        self.assertEqual(document['aircraft'], {})
+        self.assertEqual(report['review'][0]['reason'], 'vdl2-source-icao24-disagreement')
+
+    def test_vdl2_missing_or_ambiguous_airframe_source_does_not_promote_radio_identity(self):
+        self.write_vdl2(self.native_vdl2(tail='.NBTS'))
+        args = self.write_bts([['2026-09-12', 'NBTS', 100, '0.00', 200, 'RE']])
+        document, report = self.success(*args)
+        self.assertEqual(document['aircraft'], {})
+        self.assertEqual(report['review'][0]['reason'], 'vdl2-source-registration-not-found')
+        self.assertEqual(report['no_mictronics_match'], ['NBTS'])
+        self.assertEqual(report['unmatched'], ['NBTS'])
+        self.write_source(aircraft={'A00001': ['NBTS', 'A321', ''], 'A00002': ['NBTS', 'A321', '']})
+        document, report = self.success(*args)
+        self.assertEqual(document['aircraft'], {})
+        self.assertEqual(report['review'][0]['reason'], 'vdl2-source-registration-ambiguous')
+
+    def test_vdl2_conflicting_permanent_identity_or_registration_is_preserved(self):
+        for tail, address, top_level in (('NTEST', 'A00099', False), ('NOLD', 'A00001', False),
+                                          ('NTEST', 'a00099', True), ('NOLD', 'a00001', True)):
+            with self.subTest(tail=tail, top_level=top_level):
+                original = self.curated()
+                if top_level:
+                    original['icao24'] = address
+                else:
+                    original['attribution'] = {'airframe': {'icao24': address}}
+                self.write_catalog({tail: original})
+                self.write_vdl2(self.native_vdl2())
+                before = self.catalog.read_bytes()
+                _, report = self.success()
+                self.assertEqual(before, self.catalog.read_bytes())
+                self.assertEqual(report['review'][0]['reason'], 'vdl2-existing-airframe-disagreement')
+
+    def test_vdl2_source_supported_enrichment_retains_existing_registration_spelling(self):
+        self.write_catalog({'CFEJF': {'source': 'curated', 'as_of': '2026-01-01', 'airline': 'Curated'}})
+        self.write_vdl2(self.native_vdl2(tail='.CFEJF', address='A00002'))
+        document, report = self.success()
+        self.assertEqual(set(document['aircraft']), {'CFEJF'})
+        self.assertEqual(document['aircraft']['CFEJF']['type'], 'B738')
+        self.assertEqual(report['enriched'][0]['registration'], 'CFEJF')
+
+    def test_vdl2_can_add_only_source_supported_icao_without_rewriting_matching_metadata(self):
+        original = self.curated(model='AIRBUS A-321')
+        self.write_catalog({'NTEST': original})
+        self.write_vdl2(self.native_vdl2())
+        document, report = self.success()
+        entry = document['aircraft']['NTEST']
+        self.assertEqual({key: value for key, value in entry.items() if key != 'attribution'}, original)
+        self.assertEqual(entry['attribution']['airframe']['icao24'], 'A00001')
+        self.assertEqual(entry['attribution']['airframe']['fields'], ['icao24'])
+        self.assertEqual(report['enriched'], [{'registration': 'NTEST', 'fields': ['icao24']}])
+        before = self.catalog.read_bytes()
+        self.success()
+        self.assertEqual(before, self.catalog.read_bytes())
+        self.write_catalog({'NTEST': self.curated()})  # Different model remains a disagreement.
+        before = self.catalog.read_bytes()
+        self.success()
+        self.assertEqual(before, self.catalog.read_bytes())
 
     def test_invalid_or_pending_last_log_line_does_not_partially_write(self):
         for bad in ('{"tail":', '[]', '{"timestamp":NaN}', '{"tail":23}'):

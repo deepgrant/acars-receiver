@@ -1,6 +1,6 @@
 # ACARS Receiver
 
-Receive traditional VHF ACARS with an RTL-SDR on the Mac Studio M1 Max,
+Receive traditional VHF ACARS or VDL Mode 2 with an RTL-SDR on the Mac Studio M1 Max,
 read messages in an ASCII console table, and preserve original decoded JSON.
 The Raspberry Pi ADS-B feed uses its
 own receiver.
@@ -77,6 +77,77 @@ For a bounded live test:
 and fails if the decoder fails. A quiet capture with no messages is allowed.
 It saves `outputs/acars-macos-arm64/data/v4-test.jsonl`. Continuous logs are
 `outputs/acars-macos-arm64/data/acars_YYYYMMDD.jsonl`; timestamps and rotation use UTC.
+
+## VDL Mode 2
+
+VDL2 uses the same V4 dongle and ASCII message display. Stop the traditional
+receiver before starting it: one process can own this dongle at a time.
+The separate Pi ADS-B receiver continues independently.
+
+```bash
+./gradlew buildVdl2
+./gradlew receiveVdl2
+./gradlew receiveVdl2 -Pfrequencies=136.975 -PmessageWidth=220
+```
+
+The VDL2 build additionally needs Homebrew `glib`. It compiles pinned
+[dumpvdl2 2.7.0](https://github.com/szpajder/dumpvdl2/tree/686e87f2294ef6275855ba7364bd4bb9a0f8f56a)
+and [libacars 2.2.3](https://github.com/szpajder/libacars/tree/88402846bd0521627503e13c7c69e513f37979a0)
+under `build/` and uses a private copy of the installed bundle's V4-capable
+driver. Run `buildReceiver` first if that bundle is missing. No system-wide
+decoder or library is installed. `buildVdl2` verifies the build using upstream
+recorded IQ and does not enumerate or open the SDR. VDL2 remains a separate,
+on-demand build; the existing `build` and portable ACARS bundle retain their
+current behavior. After sources are downloaded, `./gradlew --offline buildVdl2`
+works without network access. This VDL2 executable uses the Mac's Homebrew
+`glib` at runtime; it is not part of the standalone ACARS distribution. The
+installed `glib` on the verified Mac Studio requires macOS 26.
+
+The default VDL2 channels are 136.100, 136.150, 136.300, 136.350, 136.600,
+136.650, 136.750, 136.800 and 136.975 MHz, from the U.S. channel plan in
+[ASRI's Ground Station Manual, Table 5-6](https://asri.aero/wp-content/uploads/2025/06/20250507-ASRI-Ground-Station-Manual-11622-Rev-K-FINAL.pdf#page=46).
+The decoder's default 1.05 MHz sample rate covers their 875 kHz span.
+`-Pfrequencies` overrides this list with comma- or space-separated MHz values.
+Gain, ppm, device, station and all `message*` display properties work as for
+`receive`; the V4 stays at 0 ppm, gain 49.6 dB and bias tee off.
+
+Original nested decoder JSON is kept separately under
+`outputs/acars-macos-arm64/data/vdl2/`, with daily UTC rotation. The console
+uses Eastern reception time. By default it hides bare unnumbered ACARS
+acknowledgments and link-only traffic. Numbered empty link tests, XID exchanges
+and messages with application content stay visible.
+All native frames are still saved. Use `./gradlew receiveVdl2 -Pvdl2AllFrames=true`
+to display every frame, including those acknowledgments and link traffic.
+
+Read saved VDL2 logs while the live receiver continues, without opening the SDR:
+
+```bash
+/usr/bin/python3 Scripts/show-vdl2.py --input outputs/acars-macos-arm64/data/vdl2 --width 220
+```
+
+Add `--all-frames` to this replay command to include hidden traffic.
+
+Both `receiveVdl2` and `show-vdl2.py --input` add readable XID setup/handoff
+descriptions, observed links, airport/station names, advertised tuning options,
+sequence/retry and signal-to-noise. Handoff requests are labeled as observations;
+completion remains unconfirmed. XID positions are approximate: coordinates have
+0.1-degree resolution and reported altitude uses 1,000-foot steps
+([ETSI EN 301 841-2, section 5.3.2.5.4](https://www.etsi.org/deliver/etsi_en/301800_301899/30184102/01.02.01_60/en_30184102v010201p.pdf#page=48)).
+
+Address-to-registration lookup uses the offline aircraft catalog first. An absent
+address may use a checksum-verified radio registration observed within six hours.
+Flight identifiers come only from compatible checksum-verified ACARS observed
+within 30 minutes; previous-link comparisons expire after 15 minutes. Observations stay
+within one input file or live stream and never use future frames. Names use the
+small, sourced reference in `Scripts/vdl2_reference.py`; unknown identifiers stay
+visible. This derived display leaves native JSON unchanged and makes no network
+lookups.
+
+A small native patch adds `vdl2.avlc.raw_frame`, the
+complete original AVLC frame as lowercase hex, so native protocol reassembly
+does not lose the original bytes. Another patch keeps H1 `#DFB` downlink
+report blocks separate for the existing display's derived assembly. Native
+reassembly remains enabled for other payloads, including CPDLC and MIAM.
 
 ## Readable message display
 
@@ -267,6 +338,17 @@ check date; the archives and downloads stay outside Git:
 Omit the three BTS properties for an airframe-only run. `-PaircraftInput` selects
 another saved JSONL file or a directory of daily logs; `-PmessageCatalog` selects
 an alternate catalog and `-PaircraftCacheReport` selects the review report.
+For native VDL2 logs, use
+`-PaircraftInput=outputs/acars-macos-arm64/data/vdl2` or a specific saved JSONL
+file. An explicit directory also accepts `vdl2-YYYYMMDD[-N].jsonl` files.
+Only clean native ACARS frames with a valid paired aircraft address and
+registration qualify; dot/space registration padding is removed. The heard
+pair must agree with the Mictronics identity before enrichment. Link-only
+frames are ignored, and conflicting heard pairs or existing airframe identities
+are skipped and reported without changing registrations or raw frames.
+Radio-only associations are never saved to the catalog. A verified source
+address can fill missing airframe attribution when existing type/model values
+already agree; existing attribution is retained.
 Direct Python use also accepts repeated `--input` paths. `--offline` can use
 previously downloaded files under `build/aircraft-cache`; it never fetches
 missing files. The command validates inputs before atomic catalog publication,
@@ -298,6 +380,8 @@ saved JSON with `decodeMessages -PmessageInput=outputs/acars-macos-arm64/data/<c
 | `installReceiver` | Copy verified program files while preserving reception logs. |
 | `receiverArchive` | Create the portable archive without live data. |
 | `buildReceiver` | Build, verify, install and archive; does not run capture tests. |
+| `buildVdl2`, `verifyVdl2` | Build VDL2 privately and verify recorded IQ decoding; no hardware access. |
+| `receiveVdl2` | Receive VDL Mode 2 with the same ASCII display and separate raw daily JSON. |
 | `test` | Test capture lifecycle and device selection using fake executables. |
 | `verifyWrapper` | Check the wrapper JAR against the official Gradle 9.8.1 checksum. |
 | `checkSdr`, `receive`, `capture` | Explicit hardware operations; never dependencies of `build` or `test`. |
@@ -332,7 +416,7 @@ changes to the Mac's global Xcode selection.
 
 V4 live reception was verified on October 12, 2026: four messages from N584QS
 on 131.725 MHz, all with zero reported parity errors, including airport-status
-and position messages. The UI, database, VDL2 receiver and Pi 4 deployment
+and position messages. The UI, database and Pi 4 deployment
 remain TBD.
 
 Upstream projects: [acarsdec](https://github.com/f00b4r0/acarsdec) and

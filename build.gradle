@@ -65,6 +65,15 @@ def portableLauncher = layout.projectDirectory.file('Scripts/start-acars.command
 def bundleReadme = layout.projectDirectory.file('src/dist/README.txt')
 def verificationMarker = layout.buildDirectory.file('verification/receiver.txt')
 def cmakePath = homebrewPrefix.map { "${it}/bin/cmake".toString() }
+def libacarsSource = layout.buildDirectory.dir('upstream/libacars')
+def dumpvdl2Source = layout.buildDirectory.dir('upstream/dumpvdl2')
+def libacarsBuild = layout.buildDirectory.dir('native/libacars')
+def dumpvdl2Build = layout.buildDirectory.dir('native/dumpvdl2')
+def vdl2Prefix = layout.buildDirectory.dir('native/vdl2-runtime')
+def vdl2Binary = dumpvdl2Build.map { it.file('src/dumpvdl2') }
+def vdl2Environment = nativeEnvironment.map { values ->
+  values + [PKG_CONFIG_PATH: "${vdl2Prefix.get().asFile}/lib/pkgconfig:${values.PKG_CONFIG_PATH}".toString()]
+}
 
 tasks.register('verifyWrapper') {
   group = 'verification'
@@ -127,6 +136,162 @@ tasks.register('fetchSources') {
 def nativeOptions = {
   ["-DCMAKE_C_COMPILER=${compilerPath.get()}", "-DCMAKE_OSX_SYSROOT=${sdkPath.get()}",
    '-DCMAKE_OSX_ARCHITECTURES=arm64', "-DCMAKE_OSX_DEPLOYMENT_TARGET=${deploymentTarget.get()}"]
+}
+def fetchLibacars = tasks.register('fetchLibacars', PrepareGitSource) {
+  group = 'build setup'
+  description = 'Fetch pinned libacars sources and preserve individual H1 DF report blocks.'
+  repositoryUrl = 'https://github.com/szpajder/libacars.git'
+  revision = providers.gradleProperty('libacarsRevision')
+  sourceDirectory = libacarsSource
+  patchFile = layout.projectDirectory.file('patches/libacars-preserve-dfb-blocks.patch')
+  commandEnvironment = nativeEnvironment
+  offline = gradle.startParameter.offline
+}
+def fetchDumpvdl2 = tasks.register('fetchDumpvdl2', PrepareGitSource) {
+  group = 'build setup'
+  description = 'Fetch pinned dumpvdl2 sources and retain raw AVLC frames in JSON.'
+  repositoryUrl = 'https://github.com/szpajder/dumpvdl2.git'
+  revision = providers.gradleProperty('dumpvdl2Revision')
+  sourceDirectory = dumpvdl2Source
+  patchFile = layout.projectDirectory.file('patches/dumpvdl2-raw-frame.patch')
+  commandEnvironment = nativeEnvironment
+  offline = gradle.startParameter.offline
+}
+def verifyVdl2Toolchain = tasks.register('verifyVdl2Toolchain') {
+  group = 'verification'
+  description = 'Check VDL2 build dependencies and the existing V4-capable receiver bundle.'
+  dependsOn verifyNativeToolchain
+  doLast {
+    ['opt/glib/lib/pkgconfig/glib-2.0.pc'].each { relative ->
+      if (!new File(homebrewPrefix.get(), relative).isFile()) {
+        throw new GradleException("Missing Homebrew dependency: ${relative}. VDL2 requires glib.")
+      }
+    }
+    ['lib/librtlsdr.0.dylib', 'lib/libusb-1.0.0.dylib', 'bin/check-sdr'].each { relative ->
+      if (!installedBundle.file(relative).asFile.isFile()) {
+        throw new GradleException("Missing installed receiver file: ${relative}. Run ./gradlew buildReceiver first.")
+      }
+    }
+  }
+}
+def prepareVdl2Driver = tasks.register('prepareVdl2Driver', Exec) {
+  group = 'build'
+  description = 'Copy the existing V4 driver into a private VDL2 runtime without changing the receiver bundle.'
+  dependsOn verifyVdl2Toolchain
+  inputs.files(installedBundle.file('lib/librtlsdr.0.dylib'), installedBundle.file('lib/libusb-1.0.0.dylib'),
+    layout.projectDirectory.file('Scripts/prepare-vdl2-driver.py'))
+  inputs.property 'developerDirectory', developerDirectory
+  outputs.files(vdl2Prefix.map { it.file('lib/librtlsdr.0.dylib') }, vdl2Prefix.map { it.file('lib/libusb-1.0.0.dylib') })
+  outputs.cacheIf { false }
+  doFirst {
+    environment nativeEnvironment.get()
+    commandLine pythonCommand.get(), file('Scripts/prepare-vdl2-driver.py').absolutePath,
+      '--bundle', installedBundle.asFile.absolutePath, '--prefix', vdl2Prefix.get().asFile.absolutePath
+  }
+}
+def configureLibacars = tasks.register('configureLibacars', Exec) {
+  group = 'build'
+  description = 'Configure libacars in the private VDL2 build prefix.'
+  dependsOn verifyVdl2Toolchain, fetchLibacars
+  inputs.files(fileTree(libacarsSource) { include '**/CMakeLists.txt', '**/*.in' })
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+  inputs.properties([sdk: sdkPath, sdkVersion: sdkVersion, compiler: compilerPath,
+    compilerVersion: compilerVersion, target: deploymentTarget, prefix: homebrewPrefix])
+  outputs.files(libacarsBuild.map { it.file('CMakeCache.txt') }, libacarsBuild.map { it.file('Makefile') })
+  outputs.cacheIf { false }
+  doFirst {
+    environment nativeEnvironment.get()
+    commandLine([cmakePath.get(), '-S', libacarsSource.get().asFile.absolutePath,
+      '-B', libacarsBuild.get().asFile.absolutePath, "-DCMAKE_INSTALL_PREFIX=${vdl2Prefix.get().asFile}",
+      '-DCMAKE_POLICY_VERSION_MINIMUM=3.5', '-DLIBXML2=OFF', '-DJANSSON=OFF', '-DZLIB=ON'] + nativeOptions())
+  }
+}
+def compileLibacars = tasks.register('compileLibacars', Exec) {
+  group = 'build'
+  description = 'Compile libacars for VDL2 application decoding.'
+  dependsOn configureLibacars
+  inputs.files(fileTree(libacarsSource) { exclude '.git/**' }, libacarsBuild.map { it.file('CMakeCache.txt') })
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+  outputs.file(libacarsBuild.map { it.file('libacars/libacars-2.2.dylib') })
+  outputs.cacheIf { false }
+  doFirst {
+    environment nativeEnvironment.get()
+    commandLine cmakePath.get(), '--build', libacarsBuild.get().asFile.absolutePath, '--parallel', nativeJobs.get().toString()
+  }
+}
+def installLibacars = tasks.register('installLibacars', Exec) {
+  group = 'build'
+  description = 'Install libacars only under build/native/vdl2-runtime.'
+  dependsOn compileLibacars
+  inputs.files(libacarsBuild.map { it.file('libacars/libacars-2.2.dylib') },
+    fileTree(libacarsBuild) { include '**/cmake_install.cmake', '**/*.pc' },
+    fileTree(libacarsSource) { include '**/*.h' })
+  outputs.files(vdl2Prefix.map { it.file('lib/libacars-2.2.dylib') },
+    vdl2Prefix.map { it.file('lib/pkgconfig/libacars-2.pc') })
+  outputs.cacheIf { false }
+  doFirst {
+    environment nativeEnvironment.get()
+    commandLine cmakePath.get(), '--install', libacarsBuild.get().asFile.absolutePath
+  }
+}
+def configureDumpvdl2 = tasks.register('configureDumpvdl2', Exec) {
+  group = 'build'
+  description = 'Configure dumpvdl2 with the existing V4 driver and private libacars.'
+  dependsOn fetchDumpvdl2, fetchRtlSdr, installLibacars, prepareVdl2Driver
+  inputs.files(fileTree(dumpvdl2Source) { include '**/CMakeLists.txt', '**/*.cmake', '**/*.in' })
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+  inputs.files(vdl2Prefix.map { it.file('lib/libacars-2.2.dylib') },
+    vdl2Prefix.map { it.file('lib/librtlsdr.0.dylib') })
+  inputs.properties([sdk: sdkPath, sdkVersion: sdkVersion, compiler: compilerPath,
+    compilerVersion: compilerVersion, target: deploymentTarget, prefix: homebrewPrefix])
+  outputs.files(dumpvdl2Build.map { it.file('CMakeCache.txt') }, dumpvdl2Build.map { it.file('Makefile') })
+  outputs.cacheIf { false }
+  doFirst {
+    environment vdl2Environment.get()
+    commandLine([cmakePath.get(), '-S', dumpvdl2Source.get().asFile.absolutePath,
+      '-B', dumpvdl2Build.get().asFile.absolutePath, '-DCMAKE_POLICY_VERSION_MINIMUM=3.5',
+      "-DCMAKE_PREFIX_PATH=${vdl2Prefix.get().asFile};${homebrewPrefix.get()}",
+      "-DRTLSDR_LIBRARY=${vdl2Prefix.get().file('lib/librtlsdr.0.dylib').asFile}",
+      "-DRTLSDR_INCLUDE_DIR=${rtlSource.get().dir('include').asFile}",
+      '-DRTLSDR=ON', '-DMIRISDR=OFF', '-DSDRPLAY=OFF', '-DSDRPLAY3=OFF', '-DSOAPYSDR=OFF',
+      '-DETSY_STATSD=OFF', '-DSQLITE=OFF', '-DZMQ=OFF', '-DRAW_BINARY_FORMAT=OFF', '-DPROFILING=OFF'] + nativeOptions())
+  }
+}
+def compileDumpvdl2 = tasks.register('compileDumpvdl2', Exec) {
+  group = 'build'
+  description = 'Compile the native VDL Mode 2 decoder without opening the SDR.'
+  dependsOn configureDumpvdl2
+  inputs.files(fileTree(dumpvdl2Source) { exclude '.git/**' }, dumpvdl2Build.map { it.file('CMakeCache.txt') },
+    vdl2Prefix.map { it.file('lib/libacars-2.2.dylib') }, vdl2Prefix.map { it.file('lib/librtlsdr.0.dylib') })
+    .withPathSensitivity(PathSensitivity.RELATIVE)
+  outputs.file vdl2Binary
+  outputs.cacheIf { false }
+  doFirst {
+    environment vdl2Environment.get()
+    commandLine cmakePath.get(), '--build', dumpvdl2Build.get().asFile.absolutePath, '--parallel', nativeJobs.get().toString()
+  }
+}
+def verifyVdl2 = tasks.register('verifyVdl2', Exec) {
+  group = 'verification'
+  description = 'Verify VDL2 help, V4 linkage and recorded IQ decoding without opening USB hardware.'
+  dependsOn compileDumpvdl2
+  inputs.files(vdl2Binary, layout.projectDirectory.file('Scripts/verify-vdl2.py'),
+    dumpvdl2Source.map { it.file('test/vdl2_model_16b_1050kHz.wav') })
+  outputs.file layout.buildDirectory.file('verification/vdl2.json')
+  outputs.cacheIf { false }
+  doFirst {
+    environment vdl2Environment.get()
+    commandLine pythonCommand.get(), file('Scripts/verify-vdl2.py').absolutePath,
+      '--decoder', vdl2Binary.get().asFile.absolutePath,
+      '--recording', dumpvdl2Source.get().file('test/vdl2_model_16b_1050kHz.wav').asFile.absolutePath,
+      '--driver', vdl2Prefix.get().file('lib/librtlsdr.0.dylib').asFile.absolutePath,
+      '--report', layout.buildDirectory.file('verification/vdl2.json').get().asFile.absolutePath
+  }
+}
+tasks.register('buildVdl2') {
+  group = 'build'
+  description = 'Build and verify VDL2 locally; leave the existing receiver and live logs untouched.'
+  dependsOn verifyVdl2
 }
 def configureRtlSdr = tasks.register('configureRtlSdr', Exec) {
   group = 'build'
@@ -323,20 +488,24 @@ def gain = providers.gradleProperty('gain').orElse(providers.environmentVariable
 def ppm = providers.gradleProperty('ppm').orElse(providers.environmentVariable('ACARS_PPM')).orElse('0')
 def device = providers.gradleProperty('device').orElse(providers.environmentVariable('SDR_DEVICE'))
 def station = providers.gradleProperty('station').orElse(providers.environmentVariable('ACARS_STATION')).orElse('MA-ACARS')
-def frequencies = providers.gradleProperty('frequencies').orElse(
-  '130.025,130.450,130.825,130.850,131.125,131.525,131.550,131.725,131.825,131.850'
-).map { text ->
+def parseFrequencies = { text ->
   def values = text.trim().split(/[\s,]+/).findAll { it }
   if (!values || values.any { !it.isBigDecimal() || new BigDecimal(it) <= 0 }) {
     throw new GradleException('frequencies must be comma- or space-separated positive MHz values')
   }
   values as List
 }
+def frequencies = providers.gradleProperty('frequencies').orElse(
+  '130.025,130.450,130.825,130.850,131.125,131.525,131.550,131.725,131.825,131.850'
+).map(parseFrequencies)
+def vdl2Frequencies = providers.gradleProperty('frequencies').orElse(
+  '136.100,136.150,136.300,136.350,136.600,136.650,136.750,136.800,136.975'
+).map(parseFrequencies)
 def messageCatalog = providers.gradleProperty('messageCatalog').orElse('config/message-aircraft.json')
 def messageWidth = providers.gradleProperty('messageWidth')
 def messageDetails = providers.gradleProperty('messageDetails').map { it.toBoolean() }.orElse(false)
 def messageColor = providers.gradleProperty('messageColor').orElse('auto')
-def messageArguments = {
+def messageArguments = { String script = 'Scripts/show-messages.py' ->
   def color = messageColor.get()
   if (!(color in ['auto', 'always', 'never'])) {
     throw new GradleException('messageColor must be auto, always or never')
@@ -344,7 +513,7 @@ def messageArguments = {
   if (color == 'auto' && gradle.startParameter.consoleOutput == org.gradle.api.logging.configuration.ConsoleOutput.Plain) {
     color = 'never'
   }
-  def arguments = [pythonCommand.get(), '-u', file('Scripts/show-messages.py').absolutePath,
+  def arguments = [pythonCommand.get(), '-u', file(script).absolutePath,
     '--catalog', file(messageCatalog.get()).absolutePath, '--color', color]
   if (messageWidth.isPresent()) arguments.addAll(['--width', messageWidth.get()])
   if (messageDetails.get()) arguments.add('--details')
@@ -403,6 +572,25 @@ tasks.register('receive', Exec) {
     environment 'ACARS_STATION', station.get()
     if (device.isPresent()) environment 'SDR_DEVICE', device.get()
     commandLine(messageArguments() + ['--command', installedBundle.file('start-acars.command').asFile.absolutePath] + frequencies.get())
+  }
+}
+tasks.register('receiveVdl2', Exec) {
+  group = 'application'
+  description = 'Receive VDL Mode 2 with the ASCII message table and separate raw daily JSON; stop with Control-C.'
+  dependsOn tasks.named('buildVdl2')
+  standardInput = System.in
+  doFirst {
+    environment vdl2Environment.get()
+    def arguments = messageArguments('Scripts/show-vdl2.py') +
+      ['--decoder', vdl2Binary.get().asFile.absolutePath,
+       '--probe', installedBundle.file('bin/check-sdr').asFile.absolutePath,
+       '--data-dir', installedBundle.dir('data/vdl2').asFile.absolutePath,
+       '--ppm', ppm.get(), '--gain', gain.get(), '--station', station.get()]
+    if (device.isPresent()) arguments.addAll(['--device', device.get()])
+    if (providers.gradleProperty('vdl2AllFrames').map { it.toBoolean() }.orElse(false).get()) {
+      arguments.add('--all-frames')
+    }
+    commandLine(arguments + vdl2Frequencies.get())
   }
 }
 tasks.register('run') {

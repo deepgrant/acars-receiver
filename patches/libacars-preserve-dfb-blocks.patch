@@ -1,0 +1,26 @@
+diff --git a/libacars/acars.c b/libacars/acars.c
+--- a/libacars/acars.c
++++ b/libacars/acars.c
+@@ -413,6 +413,12 @@ la_proto_node *la_acars_parse_and_reassemble(uint8_t const *buf, int len, la_msg_dir
+ 		remaining -= offset;
+ 	}
+ 
++	// The console derives #DFB report assembly while retaining individual blocks.
++	// Keep native reassembly for all other ACARS applications (including MIAM).
++	if(msg_dir == LA_MSG_DIR_AIR2GND && strcmp(msg->label, "H1") == 0 &&
++			strcmp(msg->sublabel, "DF") == 0) {
++		rtables = NULL;
++	}
+ 	la_reasm_table *acars_rtable = NULL;
+ 	if(rtables != NULL) {       // reassembly engine is enabled
+ 		acars_rtable = la_reasm_table_lookup(rtables, &la_DEF_acars_message);
+diff --git a/libacars/version.cmake b/libacars/version.cmake
+--- a/libacars/version.cmake
++++ b/libacars/version.cmake
+@@ -1,5 +1,6 @@
+ set (VERSION "char const * const LA_VERSION=\"")
+ execute_process(COMMAND git describe --always --tags --dirty
++		WORKING_DIRECTORY "${CMAKE_CURRENT_LIST_DIR}"
+ 		OUTPUT_VARIABLE GIT_VERSION
+ 		ERROR_QUIET
+ 		OUTPUT_STRIP_TRAILING_WHITESPACE)

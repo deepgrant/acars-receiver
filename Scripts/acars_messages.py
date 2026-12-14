@@ -564,9 +564,9 @@ class TextTable:
         self.error_stream.write((RED + safe + RESET if self.error_color else safe) + '\n')
         self.error_stream.flush()
 
-    def header(self, source):
-        for text in ('ACARS | ' + source,
-                     'Reception: America/New_York (EST/EDT). One row per received block; duplicates retained.',
+    def header(self, source, title='ACARS', frame_note='One row per received block; duplicates retained.'):
+        for text in (title + ' | ' + source,
+                     'Reception: America/New_York (EST/EDT). ' + frame_note,
                      'Airline/type/model: dated catalog associations; "-" means unknown. Details include sources/raw.'):
             for line in textwrap.wrap(text, self.width):
                 self.line(line)
@@ -632,7 +632,7 @@ class TextTable:
                 for field, attribution in (attributions.items() if isinstance(attributions, dict) else []):
                     self.line('  Catalog %s attribution: %s' % (
                         field, json.dumps(attribution, ensure_ascii=True, sort_keys=True)))
-            self.line('  Raw: ' + json.dumps(frame, ensure_ascii=True, separators=(',', ':')))
+            self.line('  Raw: ' + json.dumps(decoded.get('original_raw', frame), ensure_ascii=True, separators=(',', ':')))
         self.count += 1
 
 

@@ -35,7 +35,9 @@ BTS_BASE = 'https://transtats.bts.gov/PREZIP/'
 BTS_PREFIX = 'On_Time_Marketing_Carrier_On_Time_Performance_Beginning_January_2018_'
 LICENSE_URL = 'https://opendatacommons.org/licenses/by/1-0/'
 DAILY_LOG = re.compile(r'acars_[0-9]{8}\.jsonl\Z')
+VDL2_DAILY_LOG = re.compile(r'vdl2-[0-9]{8}(?:-[1-9][0-9]*)?\.jsonl\Z')
 REGISTRATION = re.compile(r'[A-Z0-9]+(?:-[A-Z0-9]+)*\Z')
+ICAO24 = re.compile(r'[0-9A-F]{6}\Z')
 
 
 def object_without_duplicates(pairs):
@@ -136,19 +138,53 @@ def download(url, path, limit):
     return path
 
 
-def read_registrations(inputs):
+def native_vdl2_pair(frame):
+    """Extract only the aircraft endpoint paired with clean native ACARS."""
+    vdl2 = frame['vdl2']
+    if not isinstance(vdl2, dict) or not isinstance(vdl2.get('avlc'), dict):
+        raise ValueError('Expected native vdl2.avlc object')
+    avlc = vdl2['avlc']
+    acars = avlc.get('acars')
+    if (avlc.get('frame_type') != 'I' or not isinstance(acars, dict)
+            or acars.get('err') is not False or acars.get('crc_ok') is not True):
+        return '', '', 'not-clean-native-acars'
+    endpoints = [avlc.get(key) for key in ('src', 'dst')]
+    aircraft = [node for node in endpoints if isinstance(node, dict)
+                and node.get('type') == 'Aircraft']
+    if len(aircraft) != 1:
+        return '', '', 'ambiguous-aircraft-endpoint'
+    address = aircraft[0].get('addr')
+    if (not isinstance(address, str) or not ICAO24.fullmatch(address.upper())
+            or address.upper() in ('000000', 'FFFFFF')):
+        return '', '', 'invalid-aircraft-address'
+    tail = acars.get('reg', '')
+    if not isinstance(tail, str):
+        raise ValueError('Expected string ACARS registration')
+    # Strip only native padding; retain internal registration hyphens.
+    tail = tail.strip('. ').upper()
+    if not tail:
+        return '', '', 'missing-acars-registration'
+    if len(tail) > 16 or not REGISTRATION.fullmatch(tail):
+        return tail, '', 'unusable-acars-registration'
+    return tail, address.upper(), None
+
+
+def read_registrations(inputs, include_vdl2=True):
     paths = set()
     for item in inputs:
         path = Path(item)
         if path.is_dir():
-            paths.update(p for p in path.iterdir() if p.is_file() and DAILY_LOG.fullmatch(p.name))
+            paths.update(p for p in path.iterdir() if p.is_file()
+                         and (DAILY_LOG.fullmatch(p.name)
+                              or include_vdl2 and VDL2_DAILY_LOG.fullmatch(p.name)))
         elif path.is_file():
             paths.add(path)
         else:
             raise ValueError('Missing message input: ' + str(path))
     if not paths:
-        raise ValueError('No daily acars_YYYYMMDD.jsonl files found; supply --input for another saved log')
+        raise ValueError('No daily ACARS or VDL2 JSONL files found; supply --input for another saved log')
     registrations, count, unusable = set(), 0, []
+    vdl2_pairs, ignored = defaultdict(set), defaultdict(int)
     for path in sorted(paths):
         with path.open('r', encoding='utf-8') as stream:
             for number, line in enumerate(stream, 1):
@@ -158,6 +194,16 @@ def read_registrations(inputs):
                     frame = parse_line(line)
                     if not isinstance(frame, dict):
                         raise ValueError('Expected an ACARS JSON object')
+                    count += 1
+                    if 'vdl2' in frame:
+                        tail, address, reason = native_vdl2_pair(frame)
+                        if reason == 'unusable-acars-registration':
+                            unusable.append({'file': path.name, 'line': number, 'tail': tail})
+                        elif reason:
+                            ignored[reason] += 1
+                        else:
+                            vdl2_pairs[tail].add(address)
+                        continue
                     tail = frame.get('tail', '')
                     if not isinstance(tail, str):
                         raise ValueError('Expected string tail')
@@ -166,10 +212,67 @@ def read_registrations(inputs):
                         unusable.append({'file': path.name, 'line': number, 'tail': tail})
                     elif tail:
                         registrations.add(tail)
-                    count += 1
                 except (ValueError, TypeError) as error:
                     raise ValueError('%s:%d: %s (an active log may need a safe rerun)' % (path, number, error)) from error
-    return sorted(registrations), len(paths), count, unusable
+    return sorted(registrations), len(paths), count, unusable, vdl2_pairs, dict(ignored)
+
+
+def permanent_addresses(entry):
+    attribution = entry.get('attribution', {})
+    airframe = attribution.get('airframe', {}) if isinstance(attribution, dict) else {}
+    values = [entry.get('icao24'), airframe.get('icao24') if isinstance(airframe, dict) else None]
+    return {value.upper() for value in values if isinstance(value, str) and value}
+
+
+def verified_vdl2_registrations(document, pairs, exact, aliases):
+    """Require a unique heard pair and an agreeing permanent source identity.
+
+    Heard addresses select source-supported records; they never create an
+    independent registration/ICAO association or rewrite an existing identity.
+    """
+    by_registration, by_address = defaultdict(set), defaultdict(set)
+    for tail, addresses in pairs.items():
+        by_registration[compact_registration(tail)].update(addresses)
+        for address in addresses:
+            by_address[address].add(tail)
+    identities = defaultdict(list)
+    for tail, entry in document['aircraft'].items():
+        for address in permanent_addresses(entry):
+            identities[address].append(tail)
+    accepted, review, verified = [], [], []
+    keys = {tail.upper(): tail for tail in document['aircraft']}
+    for tail, addresses in sorted(pairs.items()):
+        details = {'registration': tail, 'received_icao24': sorted(addresses)}
+        if len(by_registration[compact_registration(tail)]) != 1:
+            review.append(dict(details, reason='vdl2-conflicting-received-addresses'))
+            continue
+        address = next(iter(addresses))
+        heard_tails = by_address[address]
+        if any(not compatible_registration(left, right) for left in heard_tails for right in heard_tails):
+            review.append(dict(details, reason='vdl2-conflicting-received-registrations',
+                               received_registrations=sorted(heard_tails)))
+            continue
+        item, match = source_match(tail, exact, aliases)
+        if item is None:
+            review.append(dict(details, reason='vdl2-source-registration-' + match))
+            continue
+        if item['icao24'] != address:
+            review.append(dict(details, reason='vdl2-source-icao24-disagreement',
+                               source_value=item['icao24']))
+            continue
+        other_tails = [value for value in identities[address]
+                       if not compatible_registration(value, item['registration'])]
+        key = catalog_registration(keys, tail)
+        entry = document['aircraft'].get(keys.get(key), {})
+        previous = permanent_addresses(entry)
+        if other_tails or previous - {address}:
+            review.append(dict(details, reason='vdl2-existing-airframe-disagreement',
+                               retained_icao24=sorted(previous), existing_registrations=sorted(other_tails),
+                               entry_preserved=True))
+            continue
+        accepted.append(tail)
+        verified.append({'registration': item['registration'], 'icao24': address, 'match': match})
+    return accepted, review, verified
 
 
 def read_mictronics(path, tails=None):
@@ -329,7 +432,7 @@ def read_bts(path, period, tails):
     return exact, aliases
 
 
-def merge_catalog(document, tails, exact, aliases, source_id, source, bts=None):
+def merge_catalog(document, tails, exact, aliases, source_id, source, bts=None, vdl2_tails=()):
     updated = copy.deepcopy(document)
     aircraft = updated['aircraft']
     # load_catalog has already rejected case duplicates. Keep original key spelling.
@@ -398,6 +501,13 @@ def merge_catalog(document, tails, exact, aliases, source_id, source, bts=None):
                 elif not entry.get(field):
                     entry[field] = value
                     changes.append(field)
+            if (not changes and tail in vdl2_tails and original_key in aircraft
+                    and 'airframe' not in attribution
+                    and not any(entry.get(field) and item.get(field) and entry[field] != item[field]
+                                for field in ('type', 'model'))):
+                # A source-confirmed VDL2 pair can add the missing address even
+                # when the existing display fields already match the source.
+                changes.append('icao24')
             if changes:
                 # Do not replace a user's existing provenance field.
                 if 'airframe' in attribution:
@@ -502,13 +612,18 @@ def run(opts):
     load_catalog(opts.catalog)
     if not isinstance(document.get('sources', {}), dict):
         raise ValueError('Catalog sources must be an object')
-    tails, files, frames, unusable = read_registrations(opts.input or [ROOT / 'outputs/acars-macos-arm64/data'])
+    tails, files, frames, unusable, vdl2_pairs, ignored = read_registrations(
+        opts.input or [ROOT / 'outputs/acars-macos-arm64/data'], include_vdl2=bool(opts.input))
+    heard_tails = sorted(set(tails) | vdl2_pairs.keys())
     local = opts.source or opts.cache_dir / 'indexedDB.zip'
     if not opts.source and not opts.offline:
         local = download(MIC_SOURCE, local, 50 * 1024 ** 2)
     if opts.source_sha256 and sha256(local).lower() != opts.source_sha256.lower():
         raise ValueError('Mictronics archive SHA-256 does not match --source-sha256')
-    version, exact, aliases = read_mictronics(local, tails)
+    version, exact, aliases = read_mictronics(local, heard_tails)
+    verified_tails, vdl2_review, verified_pairs = verified_vdl2_registrations(document, vdl2_pairs, exact, aliases)
+    rejected = {compact_registration(tail) for tail in vdl2_pairs if tail not in verified_tails}
+    tails = sorted({tail for tail in tails if compact_registration(tail) not in rejected} | set(verified_tails))
     definitions = dict(document.get('sources', {}))
     source_id, source = source_record(definitions, 'mictronics', local, opts.checked_on,
         version=version, url=MIC_SOURCE, project=MIC_PROJECT,
@@ -535,10 +650,20 @@ def run(opts):
         definitions.update({bts_id: bts_source, carrier_id: carrier_source})
         bts = {'id': bts_id, 'source': bts_source, 'carriers_id': carrier_id,
                'carriers': carriers, 'exact': bts_exact, 'aliases': bts_aliases}
-    updated, report, used_sources = merge_catalog(document, tails, exact, aliases, source_id, source, bts)
+    updated, report, used_sources = merge_catalog(document, tails, exact, aliases, source_id, source, bts,
+                                                vdl2_tails=set(verified_tails))
+    report['review'].extend(vdl2_review)
+    for item in vdl2_review:
+        if item['reason'] == 'vdl2-source-registration-not-found':
+            tail = item['registration']
+            report['no_mictronics_match'].append(tail)
+            key = catalog_registration({key.upper(): key for key in document['aircraft']}, tail)
+            if key is None:
+                report['unmatched'].append(tail)
     if used_sources:
         updated.setdefault('sources', {}).update({key: definitions[key] for key in sorted(used_sources)})
-    report.update(log_files=files, frames=frames, registrations=len(tails), unusable_received_tails=unusable, source_id=source_id,
+    report.update(log_files=files, frames=frames, registrations=len(heard_tails), unusable_received_tails=unusable,
+                  vdl2_verified_associations=verified_pairs, ignored_vdl2_frames=ignored, source_id=source_id,
                   policy='Existing values are retained. Disagreements, absence and old dates do not establish retirement or reassignment.')
     # Validate the entire proposed document through the actual display reader before publication.
     if updated != document:
